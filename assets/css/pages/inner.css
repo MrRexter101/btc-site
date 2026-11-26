@@ -1,0 +1,74 @@
+/* BTC site: pieces shared by every inner page (breadcrumb, page hero, readable text).
+   Uses the homepage tokens from 00-base.css. Loaded after the homepage files. */
+
+/* breadcrumb */
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;margin-bottom:var(--s4)}
+.crumbs a{color:inherit;opacity:.78;text-decoration:none;border-radius:6px;transition:opacity var(--d2)}
+.crumbs a:hover{opacity:1;text-decoration:underline;text-underline-offset:3px}
+.crumbs span{opacity:.45}
+
+/* page hero: navy band with the Thai pattern, title, lead, actions, optional photo */
+.pg-hero{position:relative;color:#fff;background:var(--navy);padding:calc(var(--sec) * .8) var(--m) calc(var(--sec) * .7);overflow:hidden}
+.pg-hero-in{position:relative;max-width:820px}
+.pg-hero h1{font-size:clamp(40px,5.4vw,76px);line-height:1;letter-spacing:-.03em;font-weight:800;margin:0}
+.pg-lead{margin-top:var(--s4);max-width:58ch;font-size:var(--fs-lead);line-height:1.5;color:#DDE3F3}
+.pg-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin-top:var(--s6)}
+.pg-acts .ul{color:#fff}
+.pg-hero.light{background:var(--sky);color:var(--ink)}
+.pg-hero.light .pg-lead{color:var(--mute)}
+
+/* long text written by BTC (course pages, guides, case studies) */
+.prose{font-size:var(--fs-body);line-height:1.7;color:var(--ink);max-width:68ch}
+.prose p{margin:0 0 1em}
+.prose ul,.prose ol{margin:0 0 1.1em;padding-left:1.25em}
+.prose li{margin:.35em 0;padding-left:.2em}
+.prose li::marker{color:var(--gold)}
+.prose strong,.prose b{font-weight:700;color:var(--navy)}
+.prose a{color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+.prose h2{font-size:var(--fs-h3);margin:1.6em 0 .5em}
+.prose h3{font-size:20px;margin:1.4em 0 .4em}
+
+/* simple content section used by inner pages */
+.pg-sec{padding:var(--sec) var(--m)}
+.pg-sec .head{margin-bottom:var(--s7)}
+.pg-narrow{max-width:900px;margin:0 auto}
+
+@media (max-width:860px){
+  .pg-hero{padding:calc(var(--sec) * .7) var(--m) calc(var(--sec) * .6)}
+}
+
+/* v11: inner page heroes carry the same branding as the homepage: the glowing Wat Arun line art
+   on the right and a mascot pose standing at the bottom edge. Pseudo-element for the Wat, so the
+   page-wide section fade never touches it. */
+.pg-hero>img.pg-masc{position:absolute;z-index:1;right:max(var(--m),min(300px,21%));bottom:0;width:auto;height:min(230px,72%)!important;filter:drop-shadow(0 16px 18px rgba(0,0,0,.32));pointer-events:none}
+.pg-hero-in{z-index:2}
+@media (max-width:1100px){.pg-hero>img.pg-masc{height:min(170px,55%)!important;right:var(--m)}}
+@media (max-width:860px){.pg-hero>img.pg-masc{display:none}}
+/* v11: optional photo behind an inner hero, under a navy layer (not opacity: the section fade animates opacity) */
+.pg-hero:has(>img.pg-bg){isolation:isolate}
+.pg-hero>img.pg-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%!important;object-fit:cover;animation:none}
+.pg-hero:has(>img.pg-bg)::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(40,43,120,.94) 0%,rgba(40,43,120,.82) 50%,rgba(40,43,120,.62) 100%)}
+/* light hero variant (navy text): light photo layer and a navy Wat line instead */
+.pg-hero.light:has(>img.pg-bg)::before{background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(234,241,248,.9) 52%,rgba(234,241,248,.68) 100%)}
+
+/* v13: glowing Wat Arun on inner heroes, built like the enquiry block (the glow sits on a wrapper,
+   because a mask would cut a filter on the same element; the shift sits on the inner <i> because the page-wide section fade animates the wrapper's transform). Its long base line sits exactly on the
+   hero's bottom edge (the line is 91.5% down the drawing), so the mascot stands on the ground. */
+.pg-hero>.pg-wat{position:absolute;z-index:0;right:-1%;bottom:0;width:min(760px,58%);aspect-ratio:1024/434;pointer-events:none}
+.pg-wat>i{position:absolute;inset:0;transform:translateY(8.6%);filter:drop-shadow(0 0 3px rgba(231,196,119,.55)) drop-shadow(0 0 14px rgba(201,150,46,.45));animation:watglow 6s var(--ease-io) infinite}
+.pg-wat .decal.wat{inset:0;--c:var(--gold-ink);--o:.55;-webkit-mask-position:right bottom;mask-position:right bottom}
+.pg-hero.light .pg-wat .decal.wat{--c:var(--navy);--o:.18}
+.pg-hero.light .pg-wat>i{filter:none}
+@media (max-width:860px){.pg-hero>.pg-wat{width:80%;opacity:.6}}
+@media (prefers-reduced-motion:reduce){.pg-wat>i{animation:none}}
+
+/* v13: mascot stands at the left of the hero, facing the text (mirrored with the `scale` property, which the
+   page-wide section fade does not touch), and the breadcrumb, title and text start after it */
+@media (min-width:861px){
+  .pg-hero:has(>img.pg-masc){padding-left:calc(var(--m) + 236px)}
+  .pg-hero>img.pg-masc{right:auto;left:var(--m);scale:-1 1;height:min(260px,80%)!important;filter:drop-shadow(0 16px 18px rgba(0,0,0,.32))}
+}
+@media (min-width:861px) and (max-width:1100px){
+  .pg-hero:has(>img.pg-masc){padding-left:calc(var(--m) + 180px)}
+  .pg-hero>img.pg-masc{height:min(200px,70%)!important}
+}

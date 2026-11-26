@@ -1,0 +1,26 @@
+/* BTC homepage: later tweaks for Wat sheen, folders, why and visits.
+   Loaded in numbered order; later files may override earlier ones. */
+/* ===== v6: Wat Arun stays still, a gold sheen passes over the lines ===== */
+.wat-line{animation:watdraw 2.6s 300ms var(--ease-io) backwards}
+.wat-sheen{position:absolute;inset:0;-webkit-mask:url(../img/decal-wat.png) right bottom/contain no-repeat;mask:url(../img/decal-wat.png) right bottom/contain no-repeat;background:linear-gradient(100deg,transparent 42%,rgba(231,196,119,.95) 50%,transparent 58%) 0 0/300% 100% no-repeat;background-position:120% 0;animation:watsheen 9s 3.2s ease-in-out infinite}
+@keyframes watsheen{0%{background-position:120% 0}45%,100%{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.wat-sheen{display:none}}
+
+/* ===== v6: course folders, no gold ring; picked grows, others step back ===== */
+#courses .fd-card[aria-pressed=true]{box-shadow:none;transform:scale(1.045);z-index:1}
+#courses .fd-card[aria-pressed=true]:hover{transform:scale(1.045) translateY(-4px)}
+#courses .fd-card{transition:transform var(--d4) var(--ease),opacity var(--d4) var(--ease),filter var(--d4) var(--ease)}
+#courses .fd-folders:has(.fd-card[aria-pressed=true]) .fd-card:not([aria-pressed=true]){opacity:.78;filter:saturate(.85);transform:scale(.97)} /* readable while stepped back */
+#courses .fd-folders:has(.fd-card[aria-pressed=true]) .fd-card:not([aria-pressed=true]):hover{opacity:.9;filter:none;transform:scale(.99) translateY(-3px)}
+
+
+/* ===== v6: study visits, more photo, smaller pass in the corner ===== */
+#visits .sv-grid{grid-template-columns:6fr 5fr;align-items:start}
+#visits .sv-photo{aspect-ratio:4/3}
+#visits .sv-float{left:auto;right:-28px;bottom:-36px;width:370px;max-width:370px;margin:0}
+#visits .sv-end b{font-size:clamp(16px,1.35vw,19px)!important;white-space:nowrap}
+@media (min-width:1101px){#visits .sv-cap{max-width:calc(100% - 360px)}}
+#visits .sv-title{font-size:clamp(30px,2.8vw,42px)!important}
+#visits .sv-stage{margin-bottom:48px}
+@media (max-width:1100px){#visits .sv-float{right:12px;bottom:-40px}}
+@media (max-width:860px){#visits .sv-float{position:relative;right:auto;left:auto;bottom:auto;margin:-56px auto 0;max-width:340px}#visits .sv-stage{margin-bottom:0}}

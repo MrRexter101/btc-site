@@ -1,0 +1,24 @@
+/* BTC site: "you are here" panel on the right edge (built by js/rail.js). Wide screens only.
+   A slim glass card: one dot per section, the current one stretched red, and the current
+   section's name written down the card. Hover or focus a dot to see its name. */
+.rail{position:fixed;right:6px;top:50%;z-index:30;display:none;opacity:0;transform:translate(10px,-50%);pointer-events:none;transition:opacity var(--d3),transform var(--d3) var(--ease)}
+.rail:not(.show){visibility:hidden;transition:opacity var(--d3),transform var(--d3) var(--ease),visibility 0s var(--d3)}
+.rail.show{opacity:.75;transform:translate(0,-50%);pointer-events:auto}
+.rail-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 2px;border-radius:999px;background:transparent;transition:background var(--d3),box-shadow var(--d3)}
+.rail:hover .rail-card,.rail:focus-within .rail-card{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(40,43,120,.08),0 10px 24px -16px rgba(20,22,74,.4)} /* taste-skill-ignore: shown only on hover */
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rail a{position:relative;display:grid;place-items:center;width:24px;height:18px;text-decoration:none}
+.rail a i{display:block;width:5px;height:5px;border-radius:999px;background:rgba(124,134,170,.55);box-shadow:0 0 0 1.5px rgba(255,255,255,.55);transition:transform var(--d3) var(--ease),background var(--d3)}
+.rail a:hover i{background:var(--navy)}
+.rail a[aria-current] i{transform:scaleY(2.8);background:var(--red-ui);box-shadow:none}
+.rail a span{position:absolute;right:calc(100% + 10px);top:50%;transform:translate(6px,-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--navy);color:#fff;font:600 13px/1.2 var(--text);opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--d2),transform var(--d2) var(--ease),visibility 0s var(--d2)}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;visibility:visible;transform:translate(0,-50%);transition:opacity var(--d2),transform var(--d2) var(--ease)}
+.rail a:focus-visible{outline:2px solid var(--gold);outline-offset:1px;border-radius:6px}
+.rail-now{margin:2px 0 0;display:flex;flex-direction:column;align-items:center;gap:8px;writing-mode:vertical-rl;transform:rotate(180deg);max-height:170px;overflow:hidden}
+.rail-now b{font:700 13px/1 var(--display);color:var(--red-ui);letter-spacing:.02em;opacity:.8}
+.rail-now em{display:none;font:700 13px/1 var(--display);font-style:normal;color:var(--navy);white-space:nowrap}
+.rail:hover .rail-now em,.rail:focus-within .rail-now em{display:block}
+@media (min-width:1100px){.rail{display:block}}
+@media (prefers-reduced-motion:reduce){.rail,.rail a i,.rail a span{transition:none}}
+.rail[hidden]{display:none!important}
+.rail.show:hover,.rail.show:focus-within{opacity:1}

@@ -1,0 +1,47 @@
+/* BTC homepage: scroll motion and motion primitives.
+   Loaded in numbered order; later files may override earlier ones. */
+/* premium scroll motion (progressive: only where scroll timelines exist) */
+@supports (animation-timeline: view()){
+  @media (prefers-reduced-motion:no-preference){
+    .reel .ph img,.visits figure img{animation:parallax linear both;animation-timeline:view();animation-range:cover 0% cover 100%;scale:1.12}
+    @keyframes parallax{from{transform:translateY(-5%)}to{transform:translateY(5%)}}
+    .sec .head h2,.gallery .head h2,.faq h2{animation:headin linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    @keyframes headin{from{opacity:.2;transform:translateY(24px);letter-spacing:-.01em}to{opacity:1;transform:none}}
+    footer .name{animation:namein linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+    @keyframes namein{from{transform:translateY(40px);opacity:.3}to{transform:none;opacity:1}}
+  }
+}
+.top{transition:transform var(--d4) var(--ease),box-shadow var(--d3)}
+.top.scrolled{box-shadow:0 12px 30px -20px rgba(20,22,74,.45)} /* taste-skill-ignore: sticky bar */
+.trust{margin:0 var(--m) var(--s7);padding:var(--s3) var(--s5);gap:var(--s5);border-radius:20px;background:#fff;box-shadow:0 0 0 1px rgba(40,43,120,.07),0 24px 50px -32px rgba(20,22,74,.45)}
+.trust div{border-top:0;padding:var(--s4) 0;transition:transform var(--d4) var(--ease)}
+.trust div:hover{transform:translateY(-2px)}
+.trust div:hover i{transform:rotate(45deg)}
+.trust i{transition:transform var(--d4) var(--ease)}
+.qa details{box-shadow:0 0 0 1px rgba(40,43,120,.05)}
+.qa details[open]{box-shadow:0 0 0 1px rgba(40,43,120,.1),0 22px 44px -28px rgba(20,22,74,.45)}
+.reel .ph{box-shadow:0 22px 44px -28px rgba(20,22,74,.5);transition:transform var(--d4) var(--ease),box-shadow var(--d4) var(--ease)}
+.reel figure:hover .ph{transform:translateY(-4px);box-shadow:0 34px 60px -30px rgba(20,22,74,.6)}
+
+/* motion primitives */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes lineup{from{transform:translateY(105%)}to{transform:none}}
+@keyframes fadein{from{opacity:0}}
+@keyframes fill{to{transform:scaleX(1)}}
+.js [data-rise]:not(.in)>*{opacity:0}
+.js [data-rise].in>*{animation:rise var(--d5) var(--ease) backwards}
+.js [data-rise].in>*:nth-child(2){animation-delay:60ms}
+.js [data-rise].in>*:nth-child(3){animation-delay:120ms}
+.js [data-rise].in>*:nth-child(4){animation-delay:180ms}
+.js [data-rise].in>*:nth-child(5){animation-delay:240ms}
+.js [data-rise].in>*:nth-child(n+6){animation-delay:300ms}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}
+  .js [data-rise]:not(.in)>*{opacity:1}
+  .slide img{transform:none!important}
+}
+
+/* v12: the page-wide pattern layers sit inside sections; a fade-in must never touch them (FAQ page showed the pattern at full strength) */
+.js [data-rise]>.decal{animation:none!important;opacity:var(--o,.07)!important}

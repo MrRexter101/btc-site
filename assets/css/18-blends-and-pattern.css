@@ -1,0 +1,14 @@
+/* BTC homepage: section blends and the page-wide Thai pattern.
+   Loaded in numbered order; later files may override earlier ones. */
+/* ===== v7: sections blend into each other ===== */
+/* v11: --from (the color above each section) is set by js/pattern.js from the real section order, so sections can be reordered freely. #FFFFFF is the fallback. */
+main>section,footer{--from:#FFFFFF}
+main>section:not(.pg-hero),footer{background-image:linear-gradient(to bottom,var(--from) 0px,color-mix(in srgb,var(--from) 97%,transparent) 18px,color-mix(in srgb,var(--from) 90%,transparent) 36px,color-mix(in srgb,var(--from) 78%,transparent) 54px,color-mix(in srgb,var(--from) 65%,transparent) 72px,color-mix(in srgb,var(--from) 50%,transparent) 90px,color-mix(in srgb,var(--from) 35%,transparent) 108px,color-mix(in srgb,var(--from) 22%,transparent) 126px,color-mix(in srgb,var(--from) 10%,transparent) 144px,color-mix(in srgb,var(--from) 3%,transparent) 162px,transparent 180px)}
+/* one Thai pattern runs down the whole page on a shared grid; at each seam it keeps the previous section's color, then fades into this section's */
+.decal.pattern.dec-main,.decal.pattern.dec-seam{-webkit-mask-size:360px,100% 100%;mask-size:360px,100% 100%;-webkit-mask-repeat:repeat,no-repeat;mask-repeat:repeat,no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect}
+.decal.pattern.dec-main{inset:0;-webkit-mask-image:url(../img/decal-pattern.png),linear-gradient(to bottom,transparent 0,#000 180px);mask-image:url(../img/decal-pattern.png),linear-gradient(to bottom,transparent 0,#000 180px)}
+.decal.pattern.dec-seam{left:0;right:0;top:0;height:180px;inset:0 0 auto;-webkit-mask-image:url(../img/decal-pattern.png),linear-gradient(to bottom,#000 0,transparent 180px);mask-image:url(../img/decal-pattern.png),linear-gradient(to bottom,#000 0,transparent 180px)}
+@supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
+  main>section>*:not(.decal):not(.gl-scrim):not(.gl-panel):not(.fq-stage){animation:secfade linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes secfade{from{opacity:.15;transform:translateY(28px)}to{opacity:1;transform:none}}
+}}

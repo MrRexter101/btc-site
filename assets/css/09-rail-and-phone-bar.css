@@ -1,0 +1,6 @@
+/* BTC site: phone bottom bar.
+   Loaded in numbered order; later files may override earlier ones. */
+/* the section panel moved to 22-rail.css (v11) */
+
+/* phone bar */
+.mbar{display:none}

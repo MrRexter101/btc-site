@@ -1,0 +1,8 @@
+/* BTC site: photo credit and date labels on images (About, Gallery, homepage cards).
+   .ph-fig is the positioned wrapper; .ph-tag is a caption with a date; .ph-date is a date chip alone. */
+.ph-fig{position:relative}
+.ph-tag{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:10px 14px;border-radius:14px;background:rgba(20,22,74,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.55)} /* taste-skill-ignore: label must read on any photo */
+.ph-tag b{font:700 15px/1.3 var(--display)}
+.ph-tag span{font:600 13px/1.3 var(--text);color:var(--gold-ink)}
+.ph-date{position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,22,74,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;font:700 13px/1.3 var(--text);box-shadow:0 6px 16px -6px rgba(0,0,0,.6);pointer-events:none}
+.ph-date:empty{display:none}

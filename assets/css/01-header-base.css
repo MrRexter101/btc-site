@@ -1,0 +1,37 @@
+/* BTC homepage: header bar, category row and mega menu (base rules).
+   Loaded in numbered order; later files may override earlier ones. */
+/* header: main bar + category bar + mega menu */
+.top{position:sticky;top:0;z-index:40;background:var(--white);transition:transform var(--d4) var(--ease)}
+.top.hide{transform:translateY(-100%)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px var(--m)}
+.bar .logo{height:52px;width:auto;mix-blend-mode:multiply}
+.bar nav{display:flex;gap:6px;font-size:16px;font-weight:600}
+.bar nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;color:var(--navy);border-radius:var(--r-sm);transition:background var(--d2) var(--ease)}
+.bar nav a:hover{background:var(--sky)}
+.bar .acts{display:flex;align-items:center;gap:16px}
+.bar .tel{font-weight:700;color:var(--navy)}
+.cats{background:var(--navy);color:#fff}
+.cats>ul{display:flex;gap:2px;list-style:none;padding:0 var(--m)}
+.cats>ul>li>button,.cats>ul>li>a{display:flex;align-items:center;gap:8px;height:48px;padding:0 14px;border:0;background:none;color:#fff;font-size:15px;font-weight:600;text-decoration:none;position:relative}
+.cats>ul>li>button::after{content:"";width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform var(--d3) var(--ease);opacity:.8}
+.cats>ul>li>button[aria-expanded=true]::after{transform:rotate(-135deg) translateY(-2px)}
+.cats>ul>li>button::before,.cats>ul>li>a::before{content:"";position:absolute;left:14px;right:14px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--gold-ink);transform:scaleX(0);transform-origin:left;transition:transform var(--d3) var(--ease)}
+.cats>ul>li>a:hover::before,.cats>ul>li>button[aria-expanded=true]::before{transform:scaleX(1)}
+.cats>ul>li>button.intent::before{transform:scaleX(1);transition:transform 1000ms linear}
+.cats .sep{width:2px;background:rgba(255,255,255,.25);margin:12px 10px}
+.mega{position:absolute;left:var(--m);right:var(--m);top:calc(100% + 8px);background:var(--white);color:var(--ink);display:grid;grid-template-columns:400px 1fr;gap:48px;padding:24px 32px 24px 24px;border-radius:var(--r-lg);visibility:hidden;opacity:0;transform:translateY(-6px) scale(.99);transform-origin:top center;transition:opacity var(--d1) ease,transform var(--d2) var(--ease),visibility var(--d1);box-shadow:0 30px 70px -30px rgba(20,22,74,.5)} /* taste-skill-ignore: overlay, focus ring or open state */
+.mega.open{visibility:visible;opacity:1;transform:none;transition:opacity var(--d2) ease,transform var(--d3) var(--ease),visibility 0s}
+.mega .card{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;min-height:280px;padding:28px;border-radius:var(--r);display:flex;flex-direction:column;justify-content:flex-end;text-decoration:none;transition:background var(--d3) var(--ease)}
+.mega .card:hover{background:var(--navy)}
+.mega .card .decal.pattern{--c:var(--gold);--o:.22;-webkit-mask-size:220px;mask-size:220px}
+.mega .card .decal.band{bottom:0;height:40px;--c:var(--gold-ink);--o:.55}
+.mega .card span{position:relative;font-size:17px;text-decoration:underline;text-underline-offset:4px}
+.mega .card b{position:relative;display:block;font-family:var(--display);font-size:48px;line-height:1.04;font-weight:800;letter-spacing:-.03em;margin:8px 0 48px}
+.mega .card small{position:absolute;top:24px;right:24px;font-size:15px;color:var(--gold-ink);font-weight:700}
+.mega .links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 32px;align-content:start;padding-top:8px}
+.mega .links a{display:block;padding:10px 12px;margin-left:-12px;font-size:17px;text-decoration:none;color:var(--ink);border-radius:var(--r-sm);transition:background var(--d2) var(--ease),color var(--d2)}
+.mega .links a:hover{background:var(--sky);color:var(--navy)}
+.mega .links a small{display:block;font-size:14px;color:var(--mute)}
+.mega.open .links a{animation:rise var(--d3) var(--ease) backwards}
+.mega.open .links a:nth-child(n+4){animation-delay:30ms}.mega.open .links a:nth-child(n+7){animation-delay:60ms}.mega.open .links a:nth-child(n+10){animation-delay:90ms}
+.browse{display:none}

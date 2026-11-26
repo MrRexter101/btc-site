@@ -1,0 +1,20 @@
+/* BTC homepage: trust strip and shared section headings.
+   Loaded in numbered order; later files may override earlier ones. */
+/* trust strip */
+.trust{display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{display:flex;gap:12px;align-items:flex-start;padding:var(--s4) 0;border-top:2px solid var(--sky-2);font-size:15px;color:var(--mute)}
+.trust b{display:block;font-family:var(--display);font-size:22px;color:var(--navy);letter-spacing:-.02em;line-height:1.1;margin-bottom:2px}
+.trust i{flex:0 0 22px;height:22px;margin-top:2px;background:var(--gold);-webkit-mask:url(../img/mark.svg) center/contain no-repeat;mask:url(../img/mark.svg) center/contain no-repeat}
+
+/* shared section heads */
+.head{display:grid;grid-template-columns:5fr 7fr;gap:var(--s7);align-items:end}
+.head p{font-size:var(--fs-lead);line-height:1.5}
+/* v11: the intro beside a section title reads as a side description, after a thin separator */
+.head>p,.head>.head-side{position:relative;margin:0;padding-left:var(--s5);border-left:2px solid color-mix(in srgb,var(--gold) 70%,transparent);font-size:clamp(16px,1.25vw,19px);line-height:1.6;color:var(--mute);max-width:56ch;justify-self:end}
+.dark .head>p,.dark .head>.head-side{color:#DDE3F3}
+.head-side p{font-size:inherit;margin:0}
+.head-side .ul,.head-side .btn{margin-top:var(--s3)}
+.head-side .ul{display:inline-flex;gap:6px;font-weight:700;color:var(--navy)}
+.head-side .ul::after{transform:scaleX(1);background:var(--gold)}
+.head-side .ul:hover{color:var(--red-ui)}
+.dark .head-side .ul{color:#fff}

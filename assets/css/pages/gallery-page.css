@@ -1,0 +1,25 @@
+/* BTC site: /gallery/. Classes prefixed gp-. */
+.gp-sec{padding:var(--sec) var(--m)}
+.gp-filter{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s6)}
+.gp-filter[hidden]{display:none}
+.gp-filter button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font:600 15px var(--text);cursor:pointer}
+.gp-filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gp-grid{column-count:3;column-gap:var(--s5)}
+.gp-item{break-inside:avoid;margin:0 0 var(--s5);max-width:420px}
+.gp-open{display:block;width:100%;padding:0;border:0;background:var(--sky-2);border-radius:var(--r);overflow:hidden;cursor:zoom-in}
+.gp-open img{display:block;width:100%;height:auto!important;transition:transform var(--d4) var(--ease)}
+.gp-open:hover img{transform:scale(1.03)}
+.gp-open:focus-visible,.gp-x:focus-visible,.gp-nav:focus-visible,.gp-filter button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gp-item figcaption{margin-top:var(--s2);font-size:16px;line-height:1.45;color:var(--mute)}
+.gp-item figcaption .ul{display:block;margin-top:4px;font-weight:600}
+.gp-box{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100dvh;color:#fff}
+.gp-box::backdrop{background:rgba(20,22,74,.92)}
+.gp-box[open]{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;justify-items:center}
+.gp-box figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:var(--s3);max-width:100%}
+.gp-box img{max-width:100%;max-height:78dvh;width:auto;height:auto!important;border-radius:var(--r)}
+.gp-box figcaption{font-size:15px;text-align:center;max-width:60ch;padding:0 var(--s3)}
+.gp-x,.gp-nav{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;font:400 28px/1 var(--text);cursor:pointer}
+.gp-x{position:absolute;top:var(--s4);right:var(--s4)}
+@media (max-width:1100px){.gp-grid{column-count:2}}
+@media (max-width:600px){.gp-grid{column-count:1}.gp-item{max-width:none}.gp-box[open]{grid-template-columns:1fr;grid-template-rows:1fr auto}.gp-box figure{grid-row:1;grid-column:1}.gp-nav{position:absolute;bottom:var(--s4)}.gp-prev{left:var(--s4)}.gp-next{right:var(--s4)}}
+@media (prefers-reduced-motion:reduce){.gp-open img{transition:none}}

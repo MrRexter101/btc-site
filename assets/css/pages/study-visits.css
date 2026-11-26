@@ -1,0 +1,43 @@
+/* BTC site: /study-visits/. Classes prefixed sv2-. */
+.sv2-hero{isolation:isolate}
+/* photo under a navy layer; not opacity, because the page-wide secfade animation sets opacity on section children */
+.sv2-hero .sv2-bg{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;z-index:-2}
+.sv2-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(40,43,120,.9) 0%,rgba(40,43,120,.78) 55%,rgba(40,43,120,.6) 100%)}
+.sv2-types,.sv2-steps,.sv2-recent,.sv2-faq{padding:var(--sec) var(--m)}
+.sv2-big,.sv2-flow,.sv2-list{list-style:none;padding:0;margin:0}
+.sv2-big li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--s5);align-items:baseline;padding:var(--s5) 0;border-top:1px solid var(--line)}
+.sv2-big li:last-child{border-bottom:1px solid var(--line)}
+.sv2-big b{font:700 clamp(26px,3.6vw,48px)/1.08 var(--display);letter-spacing:-.02em;color:var(--navy)}
+.sv2-big span{font-size:var(--fs-lead);color:var(--mute);line-height:1.5}
+.sv2-flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5);counter-reset:s}
+.sv2-flow li{counter-increment:s;padding-top:var(--s5);border-top:3px solid var(--gold);display:flex;flex-direction:column;gap:var(--s2)}
+.sv2-flow li::before{content:counter(s);font:800 40px/1 var(--display);color:var(--navy)}
+.sv2-flow b{font:700 20px/1.2 var(--display)}
+.sv2-flow span{color:var(--mute);line-height:1.5}
+.sv2-list a{display:flex;flex-direction:column;gap:4px;padding:var(--s4) 0;min-height:44px;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.sv2-list li:last-child a{border-bottom:1px solid var(--line)}
+.sv2-list b{font:600 22px/1.25 var(--display);color:var(--navy)}
+.sv2-list span{color:var(--mute);font-size:15px}
+.sv2-list a:hover b{text-decoration:underline;text-underline-offset:4px}
+.sv2-acc{max-width:820px;margin-bottom:var(--s6)}
+.sv2-q{border-top:1px solid var(--line)}
+.sv2-q:last-child{border-bottom:1px solid var(--line)}
+.sv2-q summary{cursor:pointer;min-height:44px;padding:var(--s4) 0;font:600 18px/1.35 var(--display);color:var(--navy);list-style:none;display:flex;justify-content:space-between;gap:var(--s4)}
+.sv2-q summary::-webkit-details-marker{display:none}
+.sv2-q summary::after{content:"+";color:var(--gold);font-size:26px;line-height:1}
+.sv2-q[open] summary::after{content:"−"}
+.sv2-q summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.sv2-q p{margin:0 0 var(--s4);max-width:64ch;line-height:1.6}
+@media (max-width:1100px){.sv2-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.sv2-big li{grid-template-columns:1fr;gap:var(--s2)}}
+@media (max-width:600px){.sv2-flow{grid-template-columns:1fr}}
+
+/* recent visits and questions: heading left, content right on wide screens */
+@media (min-width:1101px){
+  .sv2-recent,.sv2-faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:var(--s8);align-items:start}
+  .sv2-recent>*,.sv2-faq>*{grid-column:2}
+  .sv2-recent>.head,.sv2-faq>.head{grid-column:1;grid-row:1 / span 2;display:block}
+  .sv2-faq .btn{justify-self:start}
+}
+/* v12: two white sections in a row: less empty space between them */
+.sv2-types{padding-bottom:var(--s6)}.sv2-steps{padding-top:var(--s6)}

@@ -1,0 +1,36 @@
+/* BTC site: testimonials (homepage section #reviews, HTML made by tools/gen/home.py from content/reviews.json). */
+.rv{background:var(--navy);color:#fff;padding:var(--sec) var(--m);overflow:hidden}
+.rv .head{margin-bottom:var(--s7)}
+.rv .head .ul{color:#fff}
+.rv-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);align-items:stretch}
+.rv-score{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:var(--s6) var(--s5);border-radius:var(--r-xl);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);overflow:hidden;min-height:280px}
+.rv-num{font:800 clamp(64px,6vw,96px)/1 var(--display);letter-spacing:-.03em;color:#fff}
+.rv-stars{display:inline-flex;gap:3px;color:var(--gold-ink);line-height:1}
+.rv-stars svg{width:22px;height:22px;fill:currentColor}
+.rv-count{font-size:15px;color:#DDE3F3}
+.rv-masc{position:absolute;right:-6px;bottom:-4px;width:auto;height:150px!important;filter:drop-shadow(0 12px 14px rgba(0,0,0,.3))}
+.rv-card figure{margin:0;height:100%;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s5);border-radius:var(--r-xl);background:#fff;color:var(--ink)}
+.rv-card .rv-stars{color:var(--gold)}
+.rv-card .rv-stars svg{width:17px;height:17px}
+.rv-card blockquote{margin:0;flex:1}
+.rv-card blockquote p{margin:0;font-size:16px;line-height:1.6}
+.rv-card figcaption{display:flex;flex-direction:column;gap:2px;padding-top:var(--s3);border-top:1px solid var(--sky-2)}
+.rv-card figcaption b{font:700 16px var(--display);color:var(--navy)}
+.rv-card figcaption span{font-size:14px;color:var(--mute)}
+.rv-clients{margin-top:var(--s7);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4)}
+.rv-clients p{margin:0;font-weight:600;color:#DDE3F3}
+@media (max-width:1100px){.rv-list{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-score{min-height:240px}}
+@media (max-width:600px){.rv-list{grid-template-columns:1fr}.rv-score{min-height:0;padding:var(--s5)}.rv-masc{height:110px!important}}
+/* v13: client logos drift in two rows (opposite directions), pause on hover or keyboard focus,
+   fade out at the edges, and sit still as a wrapped grid when the visitor asks for reduced motion */
+.rv-clients{align-items:stretch}
+.rv-marquee{display:grid;gap:var(--s3);margin-inline:calc(-1 * var(--m));-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.rv-row{overflow:hidden}
+.rv-track{list-style:none;margin:0;padding:0;display:flex;gap:var(--s3);width:max-content;animation:rvslide 48s linear infinite}
+.rv-rev .rv-track{animation-direction:reverse;animation-duration:56s}
+.rv-marquee:hover .rv-track,.rv-marquee:focus-within .rv-track{animation-play-state:paused}
+.rv-track li{flex:none;display:flex;align-items:center;justify-content:center;width:176px;height:104px;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 10px 24px -18px rgba(0,0,0,.5)} /* taste-skill-ignore: tile depth on navy */
+.rv-track img{display:block;max-width:100%;max-height:100%;width:auto;height:auto!important;object-fit:contain;mix-blend-mode:multiply}
+@keyframes rvslide{to{transform:translateX(calc(-50% - var(--s3) / 2))}}
+@media (max-width:600px){.rv-track li{width:132px;height:80px;padding:8px 10px;border-radius:14px}}
+@media (prefers-reduced-motion:reduce){.rv-marquee{-webkit-mask:none;mask:none;margin-inline:0}.rv-row{overflow:visible}.rv-track{width:auto;flex-wrap:wrap;animation:none}.rv-track li[aria-hidden]{display:none}}

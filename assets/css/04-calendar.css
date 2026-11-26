@@ -1,0 +1,35 @@
+/* BTC homepage: starting soon calendar.
+   Loaded in numbered order; later files may override earlier ones. */
+/* starting soon calendar */
+.soon{background:var(--sky);padding:var(--sec) var(--m);overflow:hidden}
+.soon .decal.pattern{--o:.06}
+.cal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s6);margin-top:var(--s7)}
+.month h3{display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(24px,2.2vw,32px);font-weight:800;color:var(--navy);padding-bottom:var(--s4)}
+.month h3 small{font-family:var(--text);font-size:14px;font-weight:600;color:var(--mute);letter-spacing:0}
+.month .list{display:grid;grid-auto-rows:152px;gap:var(--s3)}
+.entry{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr);gap:var(--s4);align-items:stretch;padding:var(--s4);background:rgba(255,255,255,.88);border-radius:18px;text-decoration:none;box-shadow:0 0 0 1px rgba(40,43,120,.06),0 10px 24px -20px rgba(20,22,74,.35);transition:transform var(--d4) var(--ease),box-shadow var(--d4) var(--ease),background var(--d2)} /* taste-skill-ignore: card depth */
+.entry:hover,.entry:focus-visible{transform:translateY(-4px);background:#fff;box-shadow:0 0 0 1px rgba(40,43,120,.1),0 28px 50px -28px rgba(20,22,74,.55)}
+.entry:active{transform:translateY(-1px) scale(.99)}
+.entry .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:14px;background:var(--sky);color:var(--navy);transition:background var(--d3) var(--ease),color var(--d3)}
+.entry .tile b{font-family:var(--display);font-size:26px;line-height:1;font-weight:800;letter-spacing:-.03em;color:var(--red-ui);transition:color var(--d3)}
+.entry .tile span{font-size:14px;font-weight:700;margin-top:2px}
+.entry:hover .tile{background:var(--navy);color:#fff}.entry:hover .tile b{color:#fff}
+.entry .info{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.entry .t{font-weight:700;font-size:17px;line-height:1.3;color:var(--navy);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.entry .stats{display:grid;grid-template-columns:auto auto 1fr;gap:var(--s4);align-items:end}
+.entry .stats .s{display:block;font-size:14px;line-height:1.2;color:var(--mute)}
+.entry .stats b{display:block;font-family:var(--display);font-size:16px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.entry .go{justify-self:end;align-self:center;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sky);color:var(--red-ui);font-weight:700;transform:translateX(-4px);opacity:0;transition:opacity var(--d3),transform var(--d3) var(--ease),background var(--d2)}
+.entry:hover .go,.entry:focus-visible .go{opacity:1;transform:none;background:var(--red-ui);color:#fff}
+/* month switch and "see all" link: tablets and phones only */
+.cal-tabs,.cal-all{display:none}
+@media (max-width:860px){
+  .cal-tabs{display:flex;gap:6px;margin-top:var(--s6);padding:5px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(40,43,120,.08)}
+  .cal-tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--navy);font:600 15px var(--text);cursor:pointer;transition:background var(--d2),color var(--d2)}
+  .cal-tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+  .cal{margin-top:var(--s4)}
+  .cal .month{display:none}.cal .month.on{display:block}
+  .cal .month h3{display:none}
+  .cal .month .entry:nth-child(n+4){display:none}
+  .cal-all{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--s3);font-weight:700;color:var(--navy);text-decoration:none}
+}

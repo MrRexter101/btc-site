@@ -1,0 +1,69 @@
+/* BTC site: blog index and posts. Classes prefixed bl-. */
+.bl-hero-meta{margin-top:var(--s4);font-size:15px;color:var(--gold-ink);font-weight:600}
+.bl-list,.bl-more{padding:var(--sec) var(--m)}
+.bl-filter{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s6)}
+.bl-filter[hidden]{display:none}
+.bl-filter button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--navy);font:600 15px var(--text);cursor:pointer;transition:background var(--d2) var(--ease),color var(--d2) var(--ease)}
+.bl-filter button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bl-filter button:focus-visible,.bl-card:focus-visible,.bl-feat:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.bl-meta{margin:0 0 var(--s2);font-size:14px;color:var(--mute);font-weight:600}
+.bl-media{position:relative;overflow:hidden;background:var(--sky-2);aspect-ratio:4/3}
+.bl-media img{width:100%;height:100%!important;object-fit:cover;display:block}
+.bl-mark{background:var(--navy);display:grid;place-items:center}
+.bl-mark-i{display:block;width:34%;aspect-ratio:1;background:var(--gold);-webkit-mask:url(../../img/mark.svg) center/contain no-repeat;mask:url(../../img/mark.svg) center/contain no-repeat}
+.bl-feat{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:var(--s7);align-items:center;margin-bottom:var(--s8);padding:var(--s5);border-radius:var(--r-xl);background:var(--sky);color:var(--ink);text-decoration:none}
+.bl-feat-media{border-radius:var(--r-lg);max-width:420px}
+.bl-feat h2{font-size:var(--fs-h2);line-height:1.08;margin:0 0 var(--s3)}
+.bl-feat-t p{max-width:56ch;line-height:1.55}
+.bl-feat .ul{display:inline-block;margin-top:var(--s3)}
+.bl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}
+.bl-card{display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px var(--line);transition:transform var(--d3) var(--ease),box-shadow var(--d3) var(--ease)}
+.bl-card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--line),0 24px 40px -28px rgba(20,22,74,.5)}
+.bl-card-t{padding:var(--s4) var(--s4) var(--s5)}
+.bl-card h3{font-size:20px;line-height:1.2;margin:0 0 var(--s2)}
+.bl-card-t p:last-child{margin:0;line-height:1.5;font-size:15px;color:var(--mute)}
+.bl-empty{padding:var(--s6) 0;color:var(--mute)}
+/* post */
+.bl-post{padding:var(--sec) var(--m)}
+.bl-post-in{max-width:760px;margin:0 auto}
+.bl-gallery{display:flex;flex-wrap:wrap;gap:var(--s3);margin-bottom:var(--s6)}
+.bl-gallery figure{margin:0;flex:0 1 420px;max-width:420px}
+.bl-gallery img{width:100%;height:auto!important;border-radius:var(--r);display:block}
+.bl-stats{display:flex;flex-wrap:wrap;gap:var(--s5) var(--s7);margin:var(--s6) 0;padding:var(--s5) 0;border-block:1px solid var(--line)}
+.bl-stats dt{font:800 clamp(32px,4vw,48px)/1 var(--display);color:var(--navy)}
+.bl-stats dd{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.bl-sub{margin-top:var(--s6)}
+.bl-sub h2{font-size:var(--fs-h3);margin:0 0 var(--s3)}
+.bl-marks{list-style:none;padding:0!important;margin:0}
+.bl-marks li{position:relative;padding-left:26px!important;margin:.6em 0}
+.bl-marks li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.bl-steps{list-style:none;padding:0!important;margin:0;counter-reset:s}
+.bl-steps li{counter-increment:s;position:relative;display:flex;flex-direction:column;gap:2px;padding:var(--s3) 0 var(--s3) 52px!important;margin:0}
+.bl-steps li::before{content:counter(s);position:absolute;left:0;top:var(--s3);width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font:700 16px var(--display)}
+.bl-steps span{color:var(--mute)}
+.bl-chips{display:flex;flex-wrap:wrap;gap:var(--s2)}
+.bl-chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sky);color:var(--navy);font-weight:600;font-size:15px;text-decoration:none}
+.bl-chips a:hover{background:var(--sky-2)}
+.bl-plan{margin-top:var(--s8);padding:var(--s6);border-radius:var(--r-xl);background:var(--navy);color:#fff}
+.bl-plan h2{font-size:var(--fs-h3);margin:0 0 var(--s2)}
+.bl-plan p{color:#DDE3F3;margin:0 0 var(--s4)}
+@media (max-width:1100px){.bl-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.bl-feat{grid-template-columns:1fr;gap:var(--s4)}}
+@media (max-width:600px){.bl-grid{grid-template-columns:1fr}.bl-plan{padding:var(--s5)}}
+@media (prefers-reduced-motion:reduce){.bl-card{transition:none}.bl-card:hover{transform:none}}
+
+/* post titles are long sentences: smaller and wider than the section titles */
+.bp-hero .pg-hero-in{max-width:1040px}
+.bp-hero h1{font-size:clamp(32px,4.4vw,62px);line-height:1.04}
+@media (max-width:600px){.bp-hero h1{font-size:28px;line-height:1.1}.bl-feat h2{font-size:26px}}
+@media (max-width:1350px){.bp-hero>img.pg-masc{display:none}}
+
+/* v12: branded cover for posts without a photo */
+.bl-cover{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,var(--navy),var(--deep));color:#fff;display:flex;align-items:flex-end}
+.bl-cover-pat{position:absolute;inset:0;z-index:-1;background:var(--gold-ink);opacity:.12;-webkit-mask:url(../../img/decal-pattern.png) 0 0/220px repeat;mask:url(../../img/decal-pattern.png) 0 0/220px repeat}
+.bl-cover-wat{position:absolute;right:-6%;bottom:0;width:70%;height:90%;z-index:-1;background:var(--gold-ink);opacity:.3;-webkit-mask:url(../../img/decal-wat.png) right bottom/contain no-repeat;mask:url(../../img/decal-wat.png) right bottom/contain no-repeat}
+.bl-cover-t{display:flex;flex-direction:column;gap:4px;padding:var(--s5);max-width:62%}
+.bl-cover-t small{font:700 13px var(--text);color:var(--gold-ink);letter-spacing:.02em}
+.bl-cover-t b{font:800 clamp(18px,1.8vw,24px)/1.15 var(--display)}
+.bl-cover-t em{margin-top:6px;font:600 13px var(--text);font-style:normal;color:#C9D2EC}
+.bl-cover img.bl-cover-masc{position:absolute;right:6%;bottom:0;width:auto;height:78%!important;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(0,0,0,.4))}

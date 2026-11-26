@@ -1,0 +1,20 @@
+/* BTC site: pop-ups (js/popup.js). Native <dialog>: focus is kept inside, Escape closes it. */
+dialog.pop{position:fixed;inset:0;margin:auto;height:fit-content;width:min(560px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 40px 80px -30px rgba(20,22,74,.6);overflow:auto} /* taste-skill-ignore: dialog depth */
+dialog.pop::backdrop{background:rgba(20,22,74,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+dialog.pop[open]{animation:popin var(--d3) var(--ease)}
+@keyframes popin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.pop-in{position:relative;display:flex;flex-direction:column;gap:var(--s3);padding:var(--s6)}
+.pop-x{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:var(--sky);color:var(--navy);font:700 22px/1 var(--text);cursor:pointer}
+.pop-x:hover{background:var(--navy);color:#fff}
+.pop-x:focus-visible,.pop .btn:focus-visible,.pop a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pop-logo{width:200px;height:auto;align-self:flex-start;mix-blend-mode:multiply}
+.pop-img{width:calc(100% + 2 * var(--s6));max-width:none;height:200px!important;margin:calc(-1 * var(--s6)) calc(-1 * var(--s6)) var(--s2);object-fit:cover}
+.pop-k{margin:0;font:700 14px var(--text);color:var(--gold);letter-spacing:.02em}
+.pop h3{margin:0;padding-right:44px;font:800 28px/1.1 var(--display);color:var(--navy)}
+.pop p{margin:0;line-height:1.6}
+.pop ul{margin:0;padding-left:1.2em;line-height:1.6}
+.pop-acts{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s3)}
+.pop-links{display:grid;gap:var(--s2);margin-top:var(--s2)}
+.pop-links a{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:48px;padding:var(--s3) var(--s4);border-radius:14px;background:var(--sky);color:var(--navy);font-weight:700;text-decoration:none}
+.pop-links a:hover{background:var(--navy);color:#fff}
+@media (prefers-reduced-motion:reduce){dialog.pop[open]{animation:none}}

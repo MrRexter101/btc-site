@@ -1,0 +1,41 @@
+/* BTC site: courses index (/btc-site/courses/). The finder section uses the homepage styles; this file adds the field grid and in-house block. */
+.cs-fields{padding:var(--sec) var(--m)}
+.cs-fields .head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s5);flex-wrap:wrap;margin-bottom:var(--s6)}
+.cs-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3)}
+.cs-field{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:150px;padding:var(--s5);border-radius:18px;overflow:hidden;isolation:isolate;
+  color:#fff;text-decoration:none;background:var(--deep);box-shadow:0 18px 34px -26px rgba(20,22,74,.6);transition:transform var(--d3) var(--ease)} /* taste-skill-ignore: card depth */
+.cs-field img{position:absolute;inset:0;z-index:-2;width:100%;height:100%!important;object-fit:cover;opacity:.55;transition:transform var(--d5) var(--ease),opacity var(--d3)}
+.cs-field::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(20,22,74,.92),rgba(20,22,74,.2))}
+.cs-field:hover{transform:translateY(-3px)}
+.cs-field:hover img{transform:scale(1.05);opacity:.7}
+.cs-field b{font:700 19px/1.2 var(--display)}
+.cs-field span{margin-top:6px;font-size:14px;color:var(--gold-ink);font-weight:600}
+
+.cs-inhouse{padding:0 var(--m) var(--sec)}
+.cs-ih{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s5) var(--s8);align-items:center;padding:var(--s7);border-radius:var(--r-xl);background:var(--sky)}
+.cs-ih h2{font-size:var(--fs-h2);line-height:1.05}
+.cs-ih p{margin-top:var(--s4);max-width:52ch;font-size:var(--fs-lead);line-height:1.5;color:var(--mute)}
+.cs-ih-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3)}
+.cs-ih-list li{display:flex;flex-direction:column;gap:2px;padding:var(--s4) var(--s5);border-radius:16px;background:#fff}
+.cs-ih-list b{font:700 18px var(--display);color:var(--navy)}
+.cs-ih-list span{font-size:15px;color:var(--mute)}
+.cs-ih .btn{grid-column:1;justify-self:start}
+
+@media (max-width:1100px){.cs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.cs-grid{grid-template-columns:1fr 1fr}.cs-ih{grid-template-columns:1fr;padding:var(--s5)}}
+@media (max-width:600px){.cs-field{min-height:120px;padding:var(--s4)}.cs-field b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.cs-field,.cs-field img{transition:none}}
+
+/* v12: examples of in-house programs, so visitors can picture what they would get */
+.cs-examples{max-width:1280px;margin:var(--s6) auto 0}
+.cs-examples h3{margin:0 0 var(--s4);font:800 24px var(--display);color:var(--navy)}
+.cs-ex-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.cs-ex a{display:flex;flex-direction:column;height:100%;border-radius:var(--r-xl);overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px rgba(40,43,120,.07),0 16px 30px -24px rgba(20,22,74,.5);transition:transform var(--d3) var(--ease)} /* taste-skill-ignore: card depth */
+.cs-ex a:hover{transform:translateY(-3px)}
+.cs-ex img{width:100%;height:160px!important;object-fit:cover}
+.cs-ex b{padding:var(--s4) var(--s4) 0;font:700 17px/1.3 var(--display);color:var(--navy)}
+.cs-ex-t{padding:6px var(--s4) 0;font-size:15px;line-height:1.5;color:var(--mute)}
+.cs-ex em{margin-top:auto;padding:var(--s3) var(--s4) var(--s4);font-style:normal;font-weight:700;font-size:15px;color:var(--red-ui)}
+@media (max-width:1100px){.cs-ex-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.cs-ex-list{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cs-ex a{transition:none}}

@@ -1,0 +1,53 @@
+/* BTC homepage: footer and the illustrated map.
+   Loaded in numbered order; later files may override earlier ones. */
+/* footer */
+footer{background:var(--navy);color:#fff;padding:var(--s10) var(--m) var(--s6);overflow:hidden}
+footer .decal.band{top:auto;bottom:0;--c:var(--gold);--o:.3;height:36px}
+footer>*:not(.decal){position:relative}
+footer .name{font-family:var(--display);font-weight:800;font-size:clamp(40px,7.4vw,120px);line-height:.95;letter-spacing:-.04em}
+footer .cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s6);margin-top:var(--s8);font-size:15px}
+footer b{display:block;margin-bottom:var(--s2);color:var(--gold-ink);font-size:15px}
+footer .cols a{display:inline-flex;align-items:center;min-height:36px;color:#E3E8F6;text-decoration:none;transition:color var(--d2),transform var(--d2) var(--ease)}
+footer .cols a:hover{color:#fff;transform:translateX(3px)}
+footer .cols div{display:flex;flex-direction:column;align-items:flex-start}
+footer .legal{display:flex;justify-content:space-between;gap:var(--s4);margin-top:var(--s9);font-size:14px;color:#C9D2EC}
+
+/* footer map: illustrated, schematic (not to scale); the whole card opens Google Maps */
+footer .ft-find{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--s6);align-items:center;margin-top:var(--s8)}
+footer .ft-info b{font-size:15px}
+footer .ft-addr{font-family:var(--display);font-size:clamp(22px,2.2vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 var(--s4)}
+footer .ft-how{list-style:none;padding:0;margin:0 0 var(--s5);display:grid;gap:var(--s2);font-size:15px;color:#E3E8F6}
+footer .ft-how li{display:flex;gap:10px;align-items:flex-start}
+footer .ft-how svg{flex:none;color:var(--gold-ink);margin-top:2px}
+footer .ft-info .btn{background:#fff;color:var(--navy)}
+footer .ft-info .btn:hover{background:var(--sky);box-shadow:none}
+.ft-map{position:relative;display:block;aspect-ratio:2/1;border-radius:var(--r-xl);overflow:hidden;isolation:isolate;background:var(--sky);color:var(--navy);text-decoration:none;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 70px -40px rgba(0,0,0,.6)} /* taste-skill-ignore: map card depth */
+.ft-map::before{content:"";position:absolute;inset:0;z-index:0;background:var(--navy);opacity:.05;-webkit-mask:url(../img/decal-pattern.png) 0 0/220px repeat;mask:url(../img/decal-pattern.png) 0 0/220px repeat}
+.ft-map svg.ft-base{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.ft-walk{stroke-dasharray:2 9;animation:ftwalk 1.6s linear infinite}
+@keyframes ftwalk{to{stroke-dashoffset:-22}}
+.ft-lm{position:absolute;z-index:1;left:var(--x);top:var(--y);width:var(--w);height:auto!important;translate:-50% -100%;filter:drop-shadow(0 10px 10px rgba(20,22,74,.18));transition:transform var(--d4) var(--ease);transform-origin:50% 100%}
+.ft-map:hover .ft-lm{transform:translateY(-4px)}
+.ft-map:hover .ft-lm.tower{transform:translateY(-8px) scale(1.04)}
+.ft-pulse{position:absolute;z-index:1;left:28%;top:32%;width:6%;aspect-ratio:2/1;translate:-50% -50%;border-radius:50%;border:2px solid var(--red-ui);animation:ftpulse 2.4s var(--ease) infinite}
+@keyframes ftpulse{from{opacity:.8;transform:scale(.4)}to{opacity:0;transform:scale(1.5)}}
+.ft-tag{position:absolute;z-index:2;left:var(--x);top:var(--y);translate:-50% -100%;padding:3px 10px;border-radius:999px;background:#fff;font-size:13px;font-weight:700;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(20,22,74,.5)}
+.ft-tag.bts{background:var(--navy);color:#fff}
+.ft-tag.plain{background:none;box-shadow:none;color:var(--mute);font-weight:600;font-style:italic;translate:-50% 0}
+.ft-here{position:absolute;z-index:3;right:76%;top:20%;display:flex;flex-direction:column;align-items:flex-end;padding:8px 12px;border-radius:14px 14px 4px 14px;background:var(--navy);color:#fff;font-size:14px;line-height:1.25;box-shadow:0 14px 28px -14px rgba(20,22,74,.7);animation:ftbob 4s var(--ease-io) infinite}
+.ft-here b{display:flex;align-items:center;gap:6px;margin:0;color:#fff;font-size:inherit}
+.ft-here b::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.ft-here small{color:var(--gold-ink);font-size:13px}.ft-short{display:none}
+@keyframes ftbob{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+.ft-open{position:absolute;z-index:3;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),0 10px 22px -14px rgba(20,22,74,.6);font-size:14px;font-weight:700;transition:background var(--d2),color var(--d2)}
+.ft-map:hover .ft-open{background:var(--red-ui);color:#fff}
+.ft-map:focus-visible{outline:3px solid var(--gold-ink);outline-offset:4px}
+.ft-note{position:absolute;z-index:2;left:14px;bottom:12px;font-size:13px;color:var(--mute)}
+@media (max-width:860px){footer .ft-find{grid-template-columns:1fr}}
+@media (max-width:600px){.ft-tag.minor,.ft-note{display:none}.ft-tag.nana{translate:-50% 30%}.ft-here{right:auto;left:2.5%;top:50%;padding:5px 8px;font-size:13px;white-space:nowrap;border-radius:10px 10px 3px 10px}.ft-here small,.ft-long{display:none}.ft-short{display:inline!important}.ft-open{right:auto;left:8px;bottom:8px;min-height:34px;padding:0 10px;font-size:13px}.ft-map{border-radius:var(--r-lg)}}
+@media (prefers-reduced-motion:reduce){.ft-walk,.ft-pulse,.ft-here{animation:none}.ft-pulse{opacity:.5}}
+/* room under the last footer line, so the chat button never covers "Back to top" */
+@media (min-width:861px){footer{padding-bottom:calc(var(--s6) + 84px)}}
+/* v12: long emails and addresses wrap instead of pushing the columns to the screen edge */
+footer a,footer p{overflow-wrap:anywhere}
+footer .cols>div{min-width:0}

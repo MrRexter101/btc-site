@@ -1,0 +1,41 @@
+/* BTC site: contact page (/btc-site/contact/). */
+.ct-methods,.ct-steps{padding:var(--sec) var(--m) 0;padding-left:max(var(--m),calc((100% - 1280px) / 2));padding-right:max(var(--m),calc((100% - 1280px) / 2))}
+.ct-steps{padding-bottom:var(--sec)}
+.ct-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.ct-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s6);border-radius:var(--r-xl);background:#fff;scroll-margin-top:96px;box-shadow:0 0 0 1px rgba(40,43,120,.07),0 16px 30px -24px rgba(20,22,74,.4)}
+.ct-card h2{font-size:22px;margin:0}
+.ct-card p{margin:0;overflow-wrap:anywhere}
+.ct-mute{font-size:14px;color:var(--mute)}
+.ct-card .ul{margin-top:auto;min-height:44px;display:inline-flex;align-items:center}
+.ct-wide{grid-column:span 2}
+.ct-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4);counter-reset:ct}
+.ct-list li{counter-increment:ct;padding:var(--s6);border-radius:var(--r-xl);background:var(--sky)}
+.ct-list li::before{content:counter(ct);display:block;margin-bottom:var(--s3);font:800 48px/1 var(--display);color:var(--gold)}
+.ct-list h3{font-size:20px;margin:0 0 var(--s2)}
+.ct-list p{margin:0;line-height:1.6}
+@media (max-width:1100px){.ct-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-wide{grid-column:1/-1}}
+@media (max-width:860px){.ct-list{grid-template-columns:1fr}}
+@media (max-width:600px){.ct-cards{grid-template-columns:1fr}.ct-card{padding:var(--s5)}}
+
+/* v12: QR codes for WhatsApp and LINE */
+.ct-methods .head{margin-bottom:var(--s6)}
+.ct-qr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4);margin-bottom:var(--s4)}
+.ct-qr-card{margin:0;display:grid;grid-template-columns:180px minmax(0,1fr);gap:var(--s5);align-items:center;padding:var(--s5);border-radius:var(--r-xl);background:#fff;box-shadow:0 0 0 1px rgba(40,43,120,.07),0 18px 34px -26px rgba(20,22,74,.5)} /* taste-skill-ignore: card depth */
+.ct-qr-card img{width:180px;height:180px!important;object-fit:contain;padding:8px;border-radius:16px;background:#fff;box-shadow:0 0 0 2px var(--c,#1E9E5A)}
+.ct-wa{--c:#1E9E5A}.ct-line{--c:#06A64D}
+.ct-qr-card figcaption{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ct-qr-card b{font:800 26px/1.1 var(--display);color:var(--navy)}
+.ct-qr-card span{font-size:17px;color:var(--mute)}
+.ct-qr-card .btn{margin-top:var(--s3);background:var(--c)}
+.ct-card h3{font-size:22px;margin:0}
+.ct-card a:not(.ul){color:var(--navy);font-weight:600}
+@media (max-width:860px){.ct-qr{grid-template-columns:1fr}}
+@media (max-width:600px){.ct-qr-card{grid-template-columns:1fr;justify-items:center;text-align:center}.ct-qr-card figcaption{align-items:center}}
+
+/* v13: room under the cards so the next section never paints over their shadow */
+.ct-methods{padding-bottom:var(--s8)}
+.ct-card{padding:var(--s5) var(--s6) var(--s6);box-shadow:0 0 0 1px rgba(40,43,120,.06),0 12px 28px -18px rgba(20,22,74,.28)} /* taste-skill-ignore: card depth */
+.ct-ico{display:grid;place-items:center;width:48px;height:48px;margin-bottom:var(--s2);border-radius:14px;background:var(--sky);color:var(--navy)}
+.ct-ico svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ct-card .ul{margin-top:var(--s2)}
+.ct-qr-card{box-shadow:0 0 0 1px rgba(40,43,120,.06),0 12px 28px -18px rgba(20,22,74,.28)}
