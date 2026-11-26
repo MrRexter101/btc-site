@@ -1,4 +1,4 @@
-/* BTC site: help pages (/btc-site/help/visa/, /help/payments/). */
+/* BTC site: help pages (/btc-site/help/visa/, /btc-site/help/payments/). */
 .hp-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s8);padding:var(--sec) var(--m);padding-left:max(var(--m),calc((100% - 1280px) / 2));padding-right:max(var(--m),calc((100% - 1280px) / 2));align-items:start}
 .hp-block{padding-bottom:var(--s5);margin-bottom:var(--s5);border-bottom:1px solid var(--sky-2);scroll-margin-top:96px}
 .hp-block h2{font-size:var(--fs-h3);margin:0 0 var(--s3)}
