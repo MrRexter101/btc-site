@@ -9,3 +9,13 @@
 }
 @media (max-width:600px){#enquire .eq-masc img{height:110px!important}#enquire .eq-masc span{font-size:15px}}
 @media (max-width:600px){#enquire .eq-ways a{font-size:17px}}
+/* v24: phone/tablet: Wat Arun gets its own band under the form card (it was small and hidden behind the card) */
+@media (max-width:860px){
+  #enquire{padding-bottom:calc(var(--sec) + min(46vw,300px))}
+  #enquire .wat-glow{left:50%;right:auto;translate:-50% 0;bottom:24px;width:min(108%,700px);height:auto;aspect-ratio:1024/434}
+  #enquire .wat-glow .decal.wat{--o:.75;-webkit-mask-position:center bottom;mask-position:center bottom}
+}
+@media (max-width:600px){
+  #enquire .wat-glow{width:min(84%,420px);aspect-ratio:600/434}
+  #enquire .wat-glow .decal.wat{-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:right bottom;mask-position:right bottom}
+}

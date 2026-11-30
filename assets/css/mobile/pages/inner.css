@@ -19,3 +19,9 @@
 @media (max-width:860px){.pg-hero>.pg-wat{right:-3%;width:min(74%,480px)}.pg-hero>img.pg-masc{right:calc(var(--m) + 8px);z-index:3}}
 @media (max-width:860px){.pg-hero>img.pg-masc{right:calc(var(--m) + 104px)}}  /* mascot overlaps the temple's roofline; the spire stays visible on its right */
 @media (min-width:601px) and (max-width:860px){.pg-hero>img.pg-masc{right:calc(var(--m) + 170px)}}
+/* v24: mascot stands on the temple's ground line at the right, inside the header (it floated mid-air before) */
+@media (max-width:860px){
+  .pg-hero>.pg-wat{right:calc(var(--m) + 56px);bottom:10px;width:min(76%,460px)}
+  .pg-hero>img.pg-masc{right:calc(var(--m) - 6px);bottom:14px;height:128px!important;animation:mascpop .8s cubic-bezier(.34,1.56,.64,1) .2s both}
+}
+@media (min-width:601px) and (max-width:860px){.pg-hero>.pg-wat{right:calc(var(--m) + 90px);width:min(60%,460px)}.pg-hero>img.pg-masc{right:var(--m);height:160px!important}}
