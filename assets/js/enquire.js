@@ -52,7 +52,8 @@ document.getElementById('askClear').addEventListener('click',()=>{fcourse.value=
 /* submit: same mailto draft as before */
 f.addEventListener('submit',e=>{e.preventDefault();if(!stepOk(0)){show(0,-1);nameI.focus();return}
  const d=new FormData(f),body=[...d].map(([k,v])=>`${k}: ${v}`).join('\n'),line=f.querySelector('.eq-sum').textContent;
- location.href=`mailto:${EQ.to}?subject=${encodeURIComponent('Enquiry: '+(d.get('course')||'course'))}&body=${encodeURIComponent(line+'\n\n'+body)}`;
+ const subj='Enquiry: '+(d.get('course')||'course'),msg=line+'\n\n'+body; /* v15: let the visitor pick Gmail, Outlook or their email app (js/mailpick.js) */
+ if(BTC.mail)BTC.mail(EQ.to,subj,msg);else location.href=`mailto:${EQ.to}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
  f.classList.add('sent');const done=document.getElementById('done');done.classList.add('on');done.focus({preventScroll:true})});
 show(0);sum();
 })();

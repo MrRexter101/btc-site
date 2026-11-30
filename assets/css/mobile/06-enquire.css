@@ -1,0 +1,11 @@
+/* Phone and tablet rules for 06-enquire.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:600px){
+  #enquire .eq-card{padding:var(--s5) var(--s4);border-radius:var(--r-lg)}
+  #enquire .eq-p{grid-template-columns:1fr}
+  #enquire .eq-steps span{font-size:12px}
+  #enquire .eq-nav .btn,#enquire .eq-back{flex:1}
+  #enquire .eq-back[hidden]+.btn{flex:1}
+}
+@media (max-width:600px){#enquire .eq-masc img{height:110px!important}#enquire .eq-masc span{font-size:15px}}
+@media (max-width:600px){#enquire .eq-ways a{font-size:17px}}

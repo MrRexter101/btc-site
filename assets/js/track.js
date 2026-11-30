@@ -27,22 +27,44 @@ BTC.section('track', () => {
   }
   window.BTC.track = record;  // other sections may call BTC.track('name', {...})
 
-  // consent banner (closed = hidden, so it is never read out or tabbed to)
+  // consent banner (closed = hidden, so it is never read out or tabbed to). v14: centered, Decline red / Accept white,
+  // and "Choose" opens per-type switches. Saved as "yes" or "no" under btc-consent (analytics is the only optional type).
+  // Any element with data-cookie-settings (footer link) opens it again so visitors can change their choice.
   const box = document.createElement('div');
   box.className = 'consent';
-  box.setAttribute('role', 'region');
-  box.setAttribute('aria-label', 'Cookie choice');
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-labelledby', 'consentTitle');
   box.hidden = true;
-  box.innerHTML = '<p><b>Cookies:</b> may we note which pages and buttons you use, to improve the site? Form answers are never recorded.</p>'
-    + '<div class="consent-acts"><button type="button" class="btn sm" data-c="yes">Accept</button><button type="button" class="btn sm consent-no" data-c="no">Decline</button></div>';
+  box.innerHTML = '<p class="consent-title" id="consentTitle">Your cookie choice</p>'
+    + '<p>May we note which pages and buttons you use, to improve the site? Form answers are never recorded, and we use no advertising cookies.</p>'
+    + '<div class="consent-opts" id="consentOpts" hidden>'
+    + '<label class="consent-opt"><span><b>Necessary</b><small>Keeps the site working and remembers this choice. Always on.</small></span><input type="checkbox" checked disabled><i aria-hidden="true"></i></label>'
+    + '<label class="consent-opt"><span><b>Analytics</b><small>Which pages and buttons are used. Kept in this browser only for now.</small></span><input type="checkbox" id="consentAn"><i aria-hidden="true"></i></label>'
+    + '<div class="consent-opt off"><span><b>Advertising</b><small>Not used on this site.</small></span><em>None</em></div>'
+    + '</div>'
+    + '<div class="consent-acts"><button type="button" class="btn consent-no" data-c="no">Decline</button><button type="button" class="btn consent-yes" data-c="yes">Accept all</button>'
+    + '<button type="button" class="consent-more" aria-expanded="false" aria-controls="consentOpts">Choose</button>'
+    + '<button type="button" class="btn consent-save" data-c="save" hidden>Save my choices</button></div>';
   document.body.appendChild(box);
-  if (!store.get(KEY)) box.hidden = false;
+  const opts = box.querySelector('#consentOpts'), more = box.querySelector('.consent-more'),
+        save = box.querySelector('.consent-save'), an = box.querySelector('#consentAn');
+  function openBox(showOpts) {
+    an.checked = store.get(KEY) === 'yes';
+    opts.hidden = !showOpts; save.hidden = !showOpts; more.hidden = showOpts; more.setAttribute('aria-expanded', String(showOpts));
+    box.hidden = false;
+  }
+  if (!store.get(KEY)) openBox(false);
+  more.addEventListener('click', () => { openBox(true); an.focus(); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); openBox(true); box.querySelector('.consent-no').focus(); } });
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-c]');
     if (!b) return;
-    store.set(KEY, b.dataset.c);
+    const v = b.dataset.c === 'save' ? (an.checked ? 'yes' : 'no') : b.dataset.c;
+    const was = store.get(KEY);
+    store.set(KEY, v);
     box.hidden = true;
-    if (b.dataset.c === 'yes') record('page-view', {ref: document.referrer ? new URL(document.referrer).host : ''});
+    if (v === 'yes' && was !== 'yes') record('page-view', {ref: document.referrer ? new URL(document.referrer).host : ''});
+    if (v === 'no') { try { localStorage.removeItem(LOG); } catch (err) { /* nothing stored */ } BTC_EVENTS.length = 0; }
   });
 
   record('page-view', {ref: document.referrer ? new URL(document.referrer).host : ''});

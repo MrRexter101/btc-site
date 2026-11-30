@@ -1,0 +1,6 @@
+/* Phone and tablet rules for 19-section-tweaks.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){#visits .sv-float{position:relative;right:auto;left:auto;bottom:auto;margin:-56px auto 0;max-width:340px}#visits .sv-stage{margin-bottom:0}}
+/* v16: 19-section-tweaks.css sets two columns for study visits and wins over mobile/12-visits.css, so on phones
+   the visit list slid off the right edge. One column here: the list sits under the delegation pass. */
+@media (max-width:860px){#visits .sv-grid{grid-template-columns:minmax(0,1fr)}}

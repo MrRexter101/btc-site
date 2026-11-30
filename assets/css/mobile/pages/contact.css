@@ -1,0 +1,6 @@
+/* Phone and tablet rules for pages/contact.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.ct-list{grid-template-columns:1fr}}
+@media (max-width:600px){.ct-cards{grid-template-columns:1fr}}
+@media (max-width:860px){.ct-qr{grid-template-columns:1fr}}
+@media (max-width:600px){.ct-qr-card{grid-template-columns:1fr;justify-items:center;text-align:center}.ct-qr-card figcaption{align-items:center}}

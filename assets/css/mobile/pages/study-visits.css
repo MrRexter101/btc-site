@@ -1,0 +1,4 @@
+/* Phone and tablet rules for pages/study-visits.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.sv2-big li{grid-template-columns:1fr;gap:var(--s2)}}
+@media (max-width:600px){.sv2-flow{grid-template-columns:1fr}}

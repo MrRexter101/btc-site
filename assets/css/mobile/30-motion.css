@@ -1,0 +1,13 @@
+/* v14 phone/tablet motion (30 Nov 2026). Desktop never reads this file's rules.
+   Problem: the scroll-linked fades (secfade, headin, namein) are tied to scroll position. On phones a section's
+   content is one tall block, so it stayed faint until it was far up the screen, and on iPhone Safari it faded
+   again when scrolling back up (the "glitch" and the empty-looking cards and gaps).
+   Fix: on phones, tablets and any touch screen those fades become their finished state (fully visible).
+   Content still eases in once, the first time it appears, through data-rise (js/entrances.js), which never reverses. */
+@media (max-width:860px), (hover:none) and (pointer:coarse){
+  @keyframes secfade{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+  @keyframes headin{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+  @keyframes namein{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+  /* one short, gentle rise instead of the long desktop one */
+  .js [data-rise].in>*{animation-duration:420ms}
+}

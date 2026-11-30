@@ -54,3 +54,44 @@ const WHY_FRAMES = [
   sync();
 })();
 });
+
+/* v16 (30 Nov 2026), phones and tablets (860px and under): the photo row glides slowly left to right on its own,
+   looping, with soft fades on both edges (css/mobile/10-why.css). A touch or swipe takes over; it carries on
+   2.5 s after the finger lifts. Off screen, hidden tab or reduced motion: it stays still. Desktop is untouched. */
+BTC.section('why-row', () => {
+  const stage = document.getElementById('whyStage');
+  const row = matchMedia('(max-width:860px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!stage || reduce.matches) return;
+  let raf = 0, last = 0, held = false, holdT, onScreen = false, cloned = false, half = 0, pos = 0;
+  const SPEED = 28; // px per second
+  function setup() {
+    if (cloned || !row.matches) return;
+    [...stage.querySelectorAll('.why-frame')].forEach(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.classList.add('why-clone'); stage.appendChild(c); });
+    cloned = true;
+    stage.classList.add('why-glide');
+    requestAnimationFrame(() => { half = stage.scrollWidth / 2; pos = half; stage.scrollLeft = pos; });
+  }
+  function tick(now) {
+    const dt = last ? Math.min(64, now - last) : 16; last = now;
+    if (!held && half) {
+      pos -= SPEED * dt / 1000;               // content moves to the right
+      if (pos <= 0) pos += half;              // loop back seamlessly (the second half is a copy)
+      stage.scrollLeft = pos;
+    }
+    raf = requestAnimationFrame(tick);
+  }
+  const run = () => { if (!raf && onScreen && row.matches && !document.hidden) { last = 0; raf = requestAnimationFrame(tick); } };
+  const halt = () => { if (raf) { cancelAnimationFrame(raf); raf = 0; } };
+  const hold = () => { held = true; clearTimeout(holdT); };
+  const release = () => { clearTimeout(holdT); holdT = setTimeout(() => { pos = stage.scrollLeft; if (pos <= 0) pos += half; held = false; }, 2500); };
+  stage.addEventListener('touchstart', hold, {passive: true});
+  stage.addEventListener('touchend', release, {passive: true});
+  stage.addEventListener('pointerdown', hold);
+  stage.addEventListener('pointerup', release);
+  stage.addEventListener('wheel', () => { hold(); release(); }, {passive: true});
+  new IntersectionObserver(es => es.forEach(e => { onScreen = e.isIntersecting; onScreen ? run() : halt(); })).observe(stage);
+  document.addEventListener('visibilitychange', () => document.hidden ? halt() : run());
+  addEventListener('resize', () => { if (cloned) half = stage.scrollWidth / 2; }, {passive: true});
+  row.addEventListener('change', () => { if (row.matches) { setup(); run(); } else halt(); });
+  setup();
+});

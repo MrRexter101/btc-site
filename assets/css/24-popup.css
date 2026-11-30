@@ -18,3 +18,9 @@ dialog.pop[open]{animation:popin var(--d3) var(--ease)}
 .pop-links a{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:48px;padding:var(--s3) var(--s4);border-radius:14px;background:var(--sky);color:var(--navy);font-weight:700;text-decoration:none}
 .pop-links a:hover{background:var(--navy);color:#fff}
 @media (prefers-reduced-motion:reduce){dialog.pop[open]{animation:none}}
+
+/* v15: email chooser (js/mailpick.js) */
+.mailpick{width:min(460px,calc(100vw - 32px))}
+.mailpick .mp-to{font-size:16px;color:var(--mute);overflow-wrap:anywhere}
+.mailpick .mp-to b{color:var(--navy)}
+.mailpick .mp-done{min-height:1.4em;font-size:15px;font-weight:600;color:#1E7A4A}

@@ -30,19 +30,7 @@
   #why .why-fact:hover p{color:#fff}
 }
 @media (max-width:1100px){#why .why-grid{gap:var(--s5)}}
-@media (max-width:860px){
-  #why .why-grid{grid-template-columns:1fr}
-  #why .why-stage{height:min(112vw,520px);order:2}
-  #why .why-frame{width:62%}
-  #why .why-facts{grid-template-columns:1fr;gap:0;margin-top:var(--s6)}
-  #why .why-fact{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s4);align-items:baseline;padding:var(--s4) 0}
-  #why .why-fact b{font-size:36px;min-width:3.4ch}
-  #why .why-fact p{margin:0;max-width:none}
-}
-@media (max-width:600px){
-  #why .why-statement{font-size:24px}
-  #why .why-frame{width:68%}
-}
+
 @media (prefers-reduced-motion:reduce){#why .why-fact,#why .why-fact::after,#why .why-fact b{transition:none}}
 /* facts sit under the statement on the left (v6 layout) */
 #why .why-left{display:flex;flex-direction:column;gap:var(--s7);align-self:center}
@@ -51,14 +39,8 @@
 #why .why-left .why-fact b{font-size:clamp(34px,3.2vw,50px)}
 #why .why-left .why-fact p{margin:0;max-width:34ch}
 #why .why-stage{height:clamp(480px,46vw,660px)}
-@media (max-width:860px){#why .why-left{display:contents}#why .why-left .why-facts{order:3}#why .why-left .why-fact{grid-template-columns:104px 1fr;gap:var(--s3)}#why .why-left .why-fact b{font-size:32px}}
+
 /* 860px and under: the photos become a swipe row; the next photo peeks in so it reads as scrollable */
-@media (max-width:860px){
-  #why .why-stage{display:flex;gap:12px;height:auto;margin:0 calc(-1 * var(--m));padding:4px var(--m) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);scrollbar-width:none;-webkit-mask-image:none;mask-image:none;contain:none}
-  #why .why-stage::-webkit-scrollbar{display:none}
-  #why .why-mark{display:none}
-  #why .why-frame{position:relative;left:auto;top:auto;flex:0 0 78%;width:auto;opacity:1;transform:none;scroll-snap-align:start;will-change:auto}
-}
 
 /* v11: link to the About page */
 #why .why-more{margin:var(--s6) 0 0}

@@ -1,0 +1,28 @@
+/* Phone and tablet rules for 10-why.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  #why .why-grid{grid-template-columns:1fr}
+  #why .why-stage{height:min(112vw,520px);order:2}
+  #why .why-frame{width:62%}
+  #why .why-facts{grid-template-columns:1fr;gap:0;margin-top:var(--s6)}
+  #why .why-fact{display:grid;grid-template-columns:auto 1fr;column-gap:var(--s4);align-items:baseline;padding:var(--s4) 0}
+  #why .why-fact b{font-size:36px;min-width:3.4ch}
+  #why .why-fact p{margin:0;max-width:none}
+}
+@media (max-width:600px){
+  #why .why-statement{font-size:24px}
+  #why .why-frame{width:68%}
+}
+@media (max-width:860px){#why .why-left{display:contents}#why .why-left .why-facts{order:3}#why .why-left .why-fact{grid-template-columns:104px 1fr;gap:var(--s3)}#why .why-left .why-fact b{font-size:32px}}
+@media (max-width:860px){
+  #why .why-stage{display:flex;gap:12px;height:auto;margin:0 calc(-1 * var(--m));padding:4px var(--m) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);scrollbar-width:none;-webkit-mask-image:none;mask-image:none;contain:none}
+  #why .why-stage::-webkit-scrollbar{display:none}
+  #why .why-mark{display:none}
+  #why .why-frame{position:relative;left:auto;top:auto;flex:0 0 78%;width:auto;opacity:1;transform:none;scroll-snap-align:start;will-change:auto}
+}
+/* v16: auto-gliding photo row (js/why.js 'why-row') with soft fades at both edges */
+@media (max-width:860px){
+  #why .why-stage.why-glide{scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+  #why .why-stage.why-glide .why-frame{flex-basis:72%}
+}
+@media (min-width:861px){#why .why-clone{display:none}}

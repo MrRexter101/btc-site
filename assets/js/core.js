@@ -41,4 +41,4 @@ const go=()=>{const c=document.getElementById('courses');if(c)c.scrollIntoView({
 
 /* course groups: used by the mega menu and the finder */
 const G=[['mgmt','Management',['mgmt','biz','me']],['eng','Engineering',['eng','infra','water']],['gov','Government and development',['gov','comm','agri','env']],['fin','Finance',['fin','bank']],['health','Health',['health']],['tech','Technology',['it']]];
-function groupData(g){const fs=g[2].map(k=>byKey[k]);const total=fs.reduce((a,f)=>a+f[2],0);const links=[];fs.forEach(f=>f[3].forEach(c=>{if(!links.find(x=>x[0]===c[0]))links.push([c[0],f[1],f[0]])}));return {fs,total,links:links.slice(0,12)};}
+function groupData(g){const fs=g[2].map(k=>byKey[k]);const total=fs.reduce((a,f)=>a+f[2],0);const links=[];fs.forEach(f=>f[3].forEach(c=>{if(!links.find(x=>x[0]===c[0]))links.push([c[0],f[1],f[0],c[3]])}));return {fs,total,links:links.slice(0,12)};}

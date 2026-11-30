@@ -43,11 +43,14 @@ footer .ft-info .btn:hover{background:var(--sky);box-shadow:none}
 .ft-map:hover .ft-open{background:var(--red-ui);color:#fff}
 .ft-map:focus-visible{outline:3px solid var(--gold-ink);outline-offset:4px}
 .ft-note{position:absolute;z-index:2;left:14px;bottom:12px;font-size:13px;color:var(--mute)}
-@media (max-width:860px){footer .ft-find{grid-template-columns:1fr}}
-@media (max-width:600px){.ft-tag.minor,.ft-note{display:none}.ft-tag.nana{translate:-50% 30%}.ft-here{right:auto;left:2.5%;top:50%;padding:5px 8px;font-size:13px;white-space:nowrap;border-radius:10px 10px 3px 10px}.ft-here small,.ft-long{display:none}.ft-short{display:inline!important}.ft-open{right:auto;left:8px;bottom:8px;min-height:34px;padding:0 10px;font-size:13px}.ft-map{border-radius:var(--r-lg)}}
+
 @media (prefers-reduced-motion:reduce){.ft-walk,.ft-pulse,.ft-here{animation:none}.ft-pulse{opacity:.5}}
 /* room under the last footer line, so the chat button never covers "Back to top" */
 @media (min-width:861px){footer{padding-bottom:calc(var(--s6) + 84px)}}
 /* v12: long emails and addresses wrap instead of pushing the columns to the screen edge */
 footer a,footer p{overflow-wrap:anywhere}
 footer .cols>div{min-width:0}
+
+/* v16: client tagline under the big name, same wording and accent as the homepage hero */
+footer .tagline{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em;margin:var(--s3) 0 0;font:800 clamp(22px,2.6vw,40px)/1.15 var(--display);letter-spacing:-.02em;color:#C9D2EC}
+footer .tagline em{font-style:normal;color:var(--gold-ink);text-decoration:underline;text-decoration-color:rgba(231,196,119,.6);text-decoration-thickness:3px;text-underline-offset:8px}

@@ -33,17 +33,13 @@
 .pg-sec .head{margin-bottom:var(--s7)}
 .pg-narrow{max-width:900px;margin:0 auto}
 
-@media (max-width:860px){
-  .pg-hero{padding:calc(var(--sec) * .7) var(--m) calc(var(--sec) * .6)}
-}
-
 /* v11: inner page heroes carry the same branding as the homepage: the glowing Wat Arun line art
    on the right and a mascot pose standing at the bottom edge. Pseudo-element for the Wat, so the
    page-wide section fade never touches it. */
 .pg-hero>img.pg-masc{position:absolute;z-index:1;right:max(var(--m),min(300px,21%));bottom:0;width:auto;height:min(230px,72%)!important;filter:drop-shadow(0 16px 18px rgba(0,0,0,.32));pointer-events:none}
 .pg-hero-in{z-index:2}
 @media (max-width:1100px){.pg-hero>img.pg-masc{height:min(170px,55%)!important;right:var(--m)}}
-@media (max-width:860px){.pg-hero>img.pg-masc{display:none}}
+
 /* v11: optional photo behind an inner hero, under a navy layer (not opacity: the section fade animates opacity) */
 .pg-hero:has(>img.pg-bg){isolation:isolate}
 .pg-hero>img.pg-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%!important;object-fit:cover;animation:none}
@@ -59,7 +55,7 @@
 .pg-wat .decal.wat{inset:0;--c:var(--gold-ink);--o:.55;-webkit-mask-position:right bottom;mask-position:right bottom}
 .pg-hero.light .pg-wat .decal.wat{--c:var(--navy);--o:.18}
 .pg-hero.light .pg-wat>i{filter:none}
-@media (max-width:860px){.pg-hero>.pg-wat{width:80%;opacity:.6}}
+
 @media (prefers-reduced-motion:reduce){.pg-wat>i{animation:none}}
 
 /* v13: mascot stands at the left of the hero, facing the text (mirrored with the `scale` property, which the
@@ -72,3 +68,38 @@
   .pg-hero:has(>img.pg-masc){padding-left:calc(var(--m) + 180px)}
   .pg-hero>img.pg-masc{height:min(200px,70%)!important}
 }
+
+/* v16 (30 Nov 2026, owner's request): one standard page header.
+   - Same height on every inner page, content centered top to bottom.
+   - The Thai pattern on every header (before, only <section> headers got it from js/pattern.js).
+   - Bigger mascot that pops out over the bottom edge, with a one-time bouncy entrance.
+   - Text sits further in, toward the center. Wat Arun line art larger, brighter and fully readable. */
+.pg-hero{min-height:clamp(440px,36.5vw,540px);display:flex;flex-direction:column;justify-content:center;overflow:visible;overflow-x:clip;z-index:2} /* clip sideways only: the mascot may pop out of the bottom, nothing may widen the page */
+.pg-hero>.decal.pattern{display:none}
+.pg-hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--gold-ink);opacity:.12;-webkit-mask:url(/btc-site/assets/img/decal-pattern.png) 0 0/360px repeat;mask:url(/btc-site/assets/img/decal-pattern.png) 0 0/360px repeat}
+.pg-hero.light::after{background:var(--navy);opacity:.05}
+.pg-hero>.pg-wat{right:max(var(--m),calc((100% - 1600px) / 2));width:min(620px,44%);overflow:hidden;z-index:1}
+.pg-hero>.pg-wat::before{content:"";position:absolute;inset:10% -10% 0;background:radial-gradient(ellipse 60% 70% at 55% 85%,rgba(20,22,74,.55),transparent 70%)}
+.pg-wat .decal.wat{--o:.9}
+.pg-wat>i{filter:drop-shadow(0 0 2px rgba(231,196,119,.8)) drop-shadow(0 0 16px rgba(201,150,46,.55))}
+.pg-hero.light>.pg-wat::before{display:none}
+.pg-hero.light .pg-wat .decal.wat{--o:.3}
+@keyframes mascpop{from{opacity:0;transform:translateY(48px) scale(.84)}to{opacity:1;transform:none}}
+@media (min-width:861px){
+  .pg-hero:has(>img.pg-masc){padding-left:calc(var(--m) + 330px)}
+  .pg-hero-in{max-width:780px}
+  .pg-hero>img.pg-masc{left:calc(var(--m) + 28px);bottom:-40px;z-index:3;height:min(330px,90%)!important;filter:drop-shadow(0 24px 22px rgba(20,22,74,.42));animation:mascpop .9s cubic-bezier(.34,1.56,.64,1) .2s both}
+}
+@media (min-width:1700px){.pg-hero:has(>img.pg-masc){padding-left:calc(max(var(--m),calc((100% - 1600px) / 2)) + 330px)!important}.pg-hero>img.pg-masc{left:calc(max(var(--m),calc((100% - 1600px) / 2)) + 28px)}}
+@media (min-width:861px) and (max-width:1100px){
+  .pg-hero:has(>img.pg-masc){padding-left:calc(var(--m) + 230px)}
+  .pg-hero>img.pg-masc{height:min(240px,80%)!important;left:var(--m);bottom:-28px}
+}
+@media (prefers-reduced-motion:reduce){.pg-hero>img.pg-masc{animation:none}}
+/* the mascot pops 40px out of the header: sections that start right under it get room for its feet */
+@media (min-width:861px){.pg-hero:has(>img.pg-masc)+.fq2-nav,.pg-hero:has(>img.pg-masc)+.tr-sec{padding-top:calc(var(--s6) + 56px)}}
+/* v18: Wat Arun was cut off at the bottom of every header (the art was pushed 8.6% down and clipped).
+   Now the whole temple sits on the header's bottom edge with a little air, at every screen size. */
+.pg-hero>.pg-wat{bottom:12px}
+.pg-wat>i{transform:none}
+.pg-wat .decal.wat{-webkit-mask-size:contain;mask-size:contain}  /* scale the drawing to its box (phones showed an empty corner) */

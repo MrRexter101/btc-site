@@ -1,0 +1,21 @@
+/* Phone and tablet rules for pages/inner.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  .pg-hero{padding:calc(var(--sec) * .7) var(--m) calc(var(--sec) * .6)}
+}
+@media (max-width:860px){.pg-hero>img.pg-masc{display:none}}
+@media (max-width:860px){.pg-hero>.pg-wat{width:80%;opacity:.6}}
+/* v16: phone/tablet header: mascot shows again (small, popping out bottom right), Wat Arun clearer, no fixed height */
+@media (max-width:860px){
+  .pg-hero{min-height:320px;padding-bottom:calc(var(--sec) * .6 + 64px)}
+  .pg-hero>img.pg-masc{display:block;right:var(--m);left:auto;bottom:-22px;z-index:3;height:120px!important;scale:1 1;filter:drop-shadow(0 14px 14px rgba(20,22,74,.4));animation:mascpop .8s cubic-bezier(.34,1.56,.64,1) .2s both}
+  .pg-hero>.pg-wat{width:78%;right:-4%;opacity:1}
+  .pg-hero::after{-webkit-mask-size:260px;mask-size:260px}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.pg-hero>img.pg-masc{animation:none}}
+@media (max-width:860px){.pg-hero>.pg-wat{right:var(--m);bottom:10px;width:min(78%,520px)}}
+@media (max-width:860px){.pg-hero>.pg-wat{right:calc(var(--m) + 84px);width:min(66%,440px)}}  /* temple beside the mascot, not behind it */
+/* v21: Wat Arun hugs the right edge of every page header; the mascot stands in front of it, overlapping */
+@media (max-width:860px){.pg-hero>.pg-wat{right:-3%;width:min(74%,480px)}.pg-hero>img.pg-masc{right:calc(var(--m) + 8px);z-index:3}}
+@media (max-width:860px){.pg-hero>img.pg-masc{right:calc(var(--m) + 104px)}}  /* mascot overlaps the temple's roofline; the spire stays visible on its right */
+@media (min-width:601px) and (max-width:860px){.pg-hero>img.pg-masc{right:calc(var(--m) + 170px)}}

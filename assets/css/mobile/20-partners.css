@@ -1,0 +1,3 @@
+/* Phone and tablet rules for 20-partners.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:600px){.pt-grid{grid-template-columns:1fr 1fr;gap:var(--s3)}.pt-grid b{font-size:15px}}

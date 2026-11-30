@@ -1,0 +1,4 @@
+/* Phone and tablet rules for pages/help.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.hp-main{grid-template-columns:1fr}.hp-card{position:static;order:-1}}
+@media (max-width:600px){.hp-card{padding:var(--s5)}}

@@ -29,13 +29,13 @@
   -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 -1px 0 rgba(40,43,120,.08),0 -16px 30px -24px rgba(20,22,74,.35);
   transform:translateY(110%);transition:transform var(--d4) var(--ease)} /* taste-skill-ignore: follow bar */
 .cp-bar.on{transform:none}
-.cp-bar-in{display:flex;align-items:center;gap:var(--s5);max-width:1280px;margin:0 auto;padding-right:84px}
+.cp-bar-in{display:flex;align-items:center;gap:var(--s5);max-width:1600px;margin:0 auto;padding-right:84px}
 .cp-bar b{font:700 16px/1.25 var(--display);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .cp-bar span{flex:none;font-size:14px;color:var(--mute)}
 .cp-bar .btn{flex:none;margin-left:auto}
 
 /* contents + text */
-.cp-main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s8);padding:var(--sec) var(--m);padding-left:max(var(--m),calc((100% - 1280px) / 2));padding-right:max(var(--m),calc((100% - 1280px) / 2))}
+.cp-main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--s8);padding:var(--sec) var(--m);padding-left:max(var(--m),calc((100% - 1600px) / 2));padding-right:max(var(--m),calc((100% - 1600px) / 2))}
 .cp-toc{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:2px;padding-left:12px;border-left:2px solid var(--sky-2)}
 .cp-toc a{padding:8px 10px;border-radius:10px;color:var(--mute);font-size:15px;font-weight:600;text-decoration:none;transition:background var(--d2),color var(--d2)}
 .cp-toc a:hover{background:var(--sky);color:var(--navy)}
@@ -65,18 +65,5 @@
   #course-top.cp-hero{grid-template-columns:1fr}
   .cp-card{max-width:560px}
 }
-@media (max-width:860px){
-  .cp-main{grid-template-columns:1fr;gap:var(--s5)}
-  .cp-toc{position:static;flex-direction:row;overflow-x:auto;border-left:0;padding:0;gap:6px;scrollbar-width:none}
-  .cp-toc a{flex:none;background:var(--sky)}
-  .cp-rels{grid-template-columns:1fr}
-  .cp-bar span{display:none}
-  .cp-bar-in{padding-right:0}
-  .cp-bar{bottom:calc(68px + env(safe-area-inset-bottom))}
-}
-@media (max-width:600px){
-  .cp-facts{grid-template-columns:1fr 1fr;padding:0 var(--s2)}
-  .cp-photo{height:130px!important}
-  .cp-bar b{font-size:14px}
-}
+
 @media (prefers-reduced-motion:reduce){.cp-bar,.cp-rel{transition:none}}

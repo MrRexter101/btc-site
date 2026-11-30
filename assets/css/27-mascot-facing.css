@@ -1,0 +1,7 @@
+/* v16 (30 Nov 2026): every mascot image faces left. A mascot standing on the LEFT of its text is mirrored so it
+   turns toward the text (owner's request). Uses the `scale` property, so it never fights the `transform`
+   entrance animations on these images. Mascots on the right (FAQ chat, reviews) keep facing left, toward the content.
+   Page-header mascots are mirrored in pages/inner.css. */
+#week .wk-masc,
+#enquire .eq-masc img,
+.cb-head img{scale:-1 1}

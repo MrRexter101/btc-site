@@ -1,0 +1,31 @@
+/* v14 phone/tablet spacing (30 Nov 2026): less empty space between sections and in the hero. */
+@media (max-width:860px){
+  :root{--sec:60px;--sec-sm:52px}
+  .watwrap{height:104px;margin:-12px 0 -28px}  /* Wat line art under the hero search: was a 100px+ blank band */
+}
+@media (max-width:600px){
+  :root{--sec:52px;--sec-sm:44px}
+}
+/* v17: owner wants the Wat Arun line art under the hero search much bigger on phones and tablets.
+   It tucks behind the top of the photo card, so it adds little height. */
+@media (max-width:860px){
+  .watwrap{height:clamp(170px,46vw,280px);margin:-28px 0 -12px;z-index:0}
+  .hero>.frame{position:relative;z-index:1}
+}
+@media (max-width:860px){.wat-line{opacity:.55}}
+/* v18 phone/tablet home hero: Wat Arun centered and fully visible between the search and the photo (it was
+   right-aligned and partly behind the photo card), with a small location pill under it so the band reads as
+   part of the hero, not as empty space. The pill is decoration (the wrapper is aria-hidden). */
+@media (max-width:860px){
+  .watwrap{height:auto;aspect-ratio:1024/434;width:min(100%,560px);margin:-8px auto 8px;padding-bottom:44px;box-sizing:content-box}
+  .wat-line,.wat-sheen{inset:0 0 44px 0;-webkit-mask-position:center bottom;mask-position:center bottom}
+  .watwrap::before{content:"";position:absolute;left:8%;right:8%;bottom:44px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(201,150,46,.7),transparent)}
+  .watwrap::after{content:"Omni Tower, Sukhumvit Soi 4 · 550 m from BTS Nana";position:absolute;left:50%;bottom:6px;translate:-50% 0;white-space:nowrap;padding:6px 14px;border-radius:999px;background:#fff;color:var(--navy);font:600 13px/1.3 var(--text);box-shadow:0 0 0 1px rgba(40,43,120,.08),0 8px 18px -12px rgba(20,22,74,.45)}
+}
+@media (max-width:360px){.watwrap::after{font-size:12px;padding:6px 10px}}
+/* v18b: the drawing's ground line runs the full width but the temple is only its right ~55%: show the temple part, centered */
+@media (max-width:860px){
+  .watwrap{width:min(76%,400px);aspect-ratio:600/434}
+  .wat-line,.wat-sheen{-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:right bottom;mask-position:right bottom}
+  .watwrap::before{left:-14%;right:-14%}
+}

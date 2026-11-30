@@ -1,0 +1,16 @@
+/* Phone and tablet rules for pages/course.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  .cp-main{grid-template-columns:1fr;gap:var(--s5)}
+  .cp-toc{position:static;flex-direction:row;overflow-x:auto;border-left:0;padding:0;gap:6px;scrollbar-width:none}
+  .cp-toc a{flex:none;background:var(--sky)}
+  .cp-rels{grid-template-columns:1fr}
+  .cp-bar span{display:none}
+  .cp-bar-in{padding-right:0}
+  .cp-bar{bottom:calc(68px + env(safe-area-inset-bottom))}
+}
+@media (max-width:600px){
+  .cp-facts{grid-template-columns:1fr 1fr;padding:0 var(--s2)}
+  .cp-photo{height:130px!important}
+  .cp-bar b{font-size:14px}
+}

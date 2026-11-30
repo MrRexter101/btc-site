@@ -1,0 +1,20 @@
+/* Phone and tablet rules for 11-finder.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+ #courses .fd-app{grid-template-columns:1fr}
+ #courses .fd-side{border-right:0;border-bottom:1px solid var(--sky-2);padding:var(--s4)}
+ #courses .fd-tree{display:none}
+ #courses .fd-pick{display:block}
+ #courses .fd-pick span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ #courses .fd-pick select{width:100%;min-height:44px;padding:0 var(--s3);border:1px solid var(--sky-2);border-radius:var(--r);background:#fff;font:inherit;font-weight:600;color:var(--navy)}
+ #courses .fd-folders{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:600px){
+ #courses .fd-folders{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s4) 8px var(--s3);margin:0 -8px;scroll-padding-left:8px}
+ #courses .fd-card{flex:0 0 min(240px,72%);scroll-snap-align:start}
+}
+@media (max-width:600px){
+ #courses .fd-main{padding:var(--s4)}
+ #courses .fd-table tr{grid-template-columns:1fr 1fr}
+ #courses .fd-actc{grid-column:1/-1;text-align:left}
+}

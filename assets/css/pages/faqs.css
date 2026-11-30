@@ -1,5 +1,5 @@
 /* BTC site: FAQs page (/btc-site/faqs/). */
-.fq2-nav{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s6) var(--m) var(--s4);padding-left:max(var(--m),calc((100% - 1280px) / 2));padding-right:max(var(--m),calc((100% - 1280px) / 2))}
+.fq2-nav{display:flex;flex-wrap:wrap;gap:var(--s3);padding:var(--s6) var(--m) var(--s4);padding-left:max(var(--m),calc((100% - 1600px) / 2));padding-right:max(var(--m),calc((100% - 1600px) / 2))}
 .fq2-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--sky);color:var(--navy);font-weight:600;font-size:15px;text-decoration:none;transition:background var(--d2),color var(--d2)}
 .fq2-chip:hover{background:var(--navy);color:#fff}
 .fq2-group{padding:var(--s6) var(--m) 0;max-width:860px;margin:0 auto;scroll-margin-top:96px}
@@ -22,9 +22,14 @@
 .fq2-more-card{max-width:860px;margin:0 auto;padding:var(--s7);border-radius:var(--r-xl);background:var(--sky)}
 .fq2-more-card p{margin:var(--s2) 0 var(--s5)}
 .fq2-more-acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s4) var(--s5)}
-@media (max-width:600px){.fq2-q{padding:var(--s4)}.fq2-in p{padding:0 var(--s4) var(--s4)}.fq2-more-card{padding:var(--s5)}}
+
 @media (prefers-reduced-motion:reduce){.fq2-panel,.fq2-q i::before,.fq2-q i::after{transition:none}}
 
 /* v12: groups live inside one full-width section, so the Thai pattern runs on one grid */
 .fq2-all{padding:0 0 var(--s6)}
 .fq2-all>.fq2-group{position:relative}
+
+/* v15: question groups start on the same left line as the filter chips and the logo (were a centered column) */
+.fq2-group{max-width:none;margin:0;padding-left:max(var(--m),calc((100% - 1600px) / 2));padding-right:max(var(--m),calc((100% - 1600px) / 2))}
+.fq2-group>*{max-width:860px}
+.fq2-more-card{margin-left:0}

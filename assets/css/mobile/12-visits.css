@@ -1,0 +1,17 @@
+/* Phone and tablet rules for 12-visits.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  #visits .sv-grid{grid-template-columns:1fr;gap:var(--s6)}
+  #visits .sv-photo{aspect-ratio:4/3}
+  #visits .sv-float{position:relative;left:auto;right:auto;bottom:auto;width:calc(100% - var(--s6));max-width:440px;margin:-96px auto 0}
+}
+@media (max-width:600px){
+  #visits .sv-photo{aspect-ratio:1/1}
+  #visits .sv-float{width:calc(100% - var(--s5));margin-top:-80px}
+  #visits .sv-top{padding:var(--s3) var(--s4) var(--s4)}
+  #visits .sv-stub{padding:var(--s4) var(--s3) var(--s3) var(--s4)}
+  #visits .sv-route{grid-template-columns:minmax(0,1fr) minmax(24px,.35fr) auto;gap:var(--s2)}
+  #visits .sv-end b{font-size:19px}
+  #visits .sv-title{font-size:42px;margin-top:var(--s3)}
+  #visits .sv-list li{padding:var(--s4)}
+}

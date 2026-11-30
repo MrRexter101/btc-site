@@ -22,12 +22,11 @@
 .cs-ih .btn{grid-column:1;justify-self:start}
 
 @media (max-width:1100px){.cs-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:860px){.cs-grid{grid-template-columns:1fr 1fr}.cs-ih{grid-template-columns:1fr;padding:var(--s5)}}
-@media (max-width:600px){.cs-field{min-height:120px;padding:var(--s4)}.cs-field b{font-size:16px}}
+
 @media (prefers-reduced-motion:reduce){.cs-field,.cs-field img{transition:none}}
 
 /* v12: examples of in-house programs, so visitors can picture what they would get */
-.cs-examples{max-width:1280px;margin:var(--s6) auto 0}
+.cs-examples{max-width:1600px;margin:var(--s6) auto 0}
 .cs-examples h3{margin:0 0 var(--s4);font:800 24px var(--display);color:var(--navy)}
 .cs-ex-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
 .cs-ex a{display:flex;flex-direction:column;height:100%;border-radius:var(--r-xl);overflow:hidden;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px rgba(40,43,120,.07),0 16px 30px -24px rgba(20,22,74,.5);transition:transform var(--d3) var(--ease)} /* taste-skill-ignore: card depth */
@@ -37,5 +36,5 @@
 .cs-ex-t{padding:6px var(--s4) 0;font-size:15px;line-height:1.5;color:var(--mute)}
 .cs-ex em{margin-top:auto;padding:var(--s3) var(--s4) var(--s4);font-style:normal;font-weight:700;font-size:15px;color:var(--red-ui)}
 @media (max-width:1100px){.cs-ex-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.cs-ex-list{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){.cs-ex a{transition:none}}

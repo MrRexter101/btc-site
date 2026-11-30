@@ -58,15 +58,7 @@
 .gl-panel.on .gl-p-body>*:nth-child(4){animation-delay:160ms}
 @keyframes gl-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:1100px){#gallery .gl-grid{gap:var(--s4)}}
-@media (max-width:860px){#gallery .gl-grid{grid-template-columns:1fr 1fr;gap:var(--s3)}#gallery .gl-over{left:var(--s3);right:var(--s3);bottom:var(--s3)}.gl-panel .gl-p-body{padding:var(--s5)}}
-@media (max-width:600px){
-  #gallery .gl-grid{grid-template-columns:1fr}
-  #gallery .gl-card{border-radius:var(--r-lg)}
-  #gallery .gl-pill::after{border-radius:var(--r-lg)}
-  .gl-panel{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;top:0;left:0;translate:none}
-  .gl-panel .gl-p-photo{height:46vh}.gl-p-over{left:var(--s5);right:var(--s5)}
-  .gl-stats{gap:var(--s3)}
-}
+
 @media (prefers-reduced-motion:reduce){
   #gallery .gl-card,#gallery .gl-card img,.gl-scrim{transition:none}
   #gallery .gl-card:hover{transform:none}#gallery .gl-card:hover img{transform:none}

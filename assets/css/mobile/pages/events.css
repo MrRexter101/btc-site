@@ -1,0 +1,6 @@
+/* Phone and tablet rules for pages/events.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.ev-cell{min-height:64px;padding:6px}.ev-mini,.ev-plus{display:none}.ev-n{font-size:13px;padding:1px 6px}}
+@media (max-width:600px){.ev-cards{grid-template-columns:1fr}.ev-bar{flex-direction:column;align-items:stretch}.ev-views{align-self:flex-start}.ev-dow span{padding:8px 4px;font-size:13px;text-align:center}.ev-cell{min-height:56px;align-items:center}.ev-n{font-size:0;width:10px;height:10px;padding:0}}
+@media (max-width:600px){.ev-finds{flex-direction:column;align-items:stretch}.ev-pick select,.ev-search input{width:100%}}
+@media (max-width:860px){.ev-cell{min-height:60px}.ev-tlabel{display:none}}

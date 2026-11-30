@@ -1,0 +1,10 @@
+/* Phone and tablet rules for 16-faq.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  #faq .fq-stage{grid-template-columns:1fr 1fr;grid-template-areas:"g h" "c c";padding:var(--s4) var(--s3) 0;column-gap:var(--s3)}
+  #faq .fq-char{position:static}
+  #faq .fq-char img{height:150px!important}
+  #faq .fq-char figcaption{margin-bottom:var(--s3)}
+  #faq .fq-stage::after{top:0;bottom:auto;height:200px;background:linear-gradient(to bottom,var(--sky-2),transparent)}
+  #faq .fq-q,#faq .fq-region{max-width:100%}
+}

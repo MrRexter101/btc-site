@@ -1,0 +1,8 @@
+/* Phone and tablet rules for 08-chat.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.cb{right:14px;bottom:84px}.cb-btn{width:54px;height:54px}}
+@media (max-width:860px){
+  .cb{left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));align-items:stretch}
+  .cb-btn{display:none}
+  .cb-panel{width:auto;transform-origin:50% 100%}
+}

@@ -1,0 +1,11 @@
+/* Phone and tablet rules for 05-gallery.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){#gallery .gl-grid{grid-template-columns:1fr 1fr;gap:var(--s3)}#gallery .gl-over{left:var(--s3);right:var(--s3);bottom:var(--s3)}.gl-panel .gl-p-body{padding:var(--s5)}}
+@media (max-width:600px){
+  #gallery .gl-grid{grid-template-columns:1fr}
+  #gallery .gl-card{border-radius:var(--r-lg)}
+  #gallery .gl-pill::after{border-radius:var(--r-lg)}
+  .gl-panel{width:100vw;max-height:100dvh;height:100dvh;border-radius:0;top:0;left:0;translate:none}
+  .gl-panel .gl-p-photo{height:46vh}.gl-p-over{left:var(--s5);right:var(--s5)}
+  .gl-stats{gap:var(--s3)}
+}

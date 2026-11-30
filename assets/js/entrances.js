@@ -7,7 +7,9 @@
 BTC.section('entrances', () => {
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), {threshold: .12, rootMargin: '0px 0px -6% 0px'});
+  }), matchMedia('(max-width:860px), (hover:none) and (pointer:coarse)').matches
+    ? {threshold: 0, rootMargin: '0px 0px -4% 0px'}   // phones/tablets: a tall block shows as soon as its top appears (v14)
+    : {threshold: .12, rootMargin: '0px 0px -6% 0px'}); // desktop: unchanged (locked)
 
   const watched = new WeakSet();
   function scan() {

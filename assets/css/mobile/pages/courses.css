@@ -1,0 +1,5 @@
+/* Phone and tablet rules for pages/courses.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.cs-grid{grid-template-columns:1fr 1fr}.cs-ih{grid-template-columns:1fr;padding:var(--s5)}}
+@media (max-width:600px){.cs-field{min-height:120px;padding:var(--s4)}.cs-field b{font-size:16px}}
+@media (max-width:600px){.cs-ex-list{grid-template-columns:1fr}}

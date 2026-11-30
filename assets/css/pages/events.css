@@ -68,15 +68,13 @@
 .ev-day h3 small{margin-left:var(--s2);font:600 16px var(--text);color:var(--mute)}
 
 @media (max-width:1100px){.ev-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.ev-cell{min-height:64px;padding:6px}.ev-mini,.ev-plus{display:none}.ev-n{font-size:13px;padding:1px 6px}}
-@media (max-width:600px){.ev-cards{grid-template-columns:1fr}.ev-bar{flex-direction:column;align-items:stretch}.ev-views{align-self:flex-start}.ev-dow span{padding:8px 4px;font-size:13px;text-align:center}.ev-cell{min-height:56px;align-items:center}.ev-n{font-size:0;width:10px;height:10px;padding:0}}
+
 @media (prefers-reduced-motion:reduce){.ev-card,.ev-views button,.ev-has{transition:none}}
 
 /* v11: field filter is a dropdown (17 chips filled a phone screen) */
 .ev-finds{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
 .ev-pick select{min-height:48px;padding:0 40px 0 16px;border-radius:var(--r-sm);border:1px solid var(--line);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23282B78' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;-webkit-appearance:none;appearance:none;font:600 15px var(--text);color:var(--navy);cursor:pointer}
 .ev-pick select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media (max-width:600px){.ev-finds{flex-direction:column;align-items:stretch}.ev-pick select,.ev-search input{width:100%}}
 
 /* v12: calendar polish: even rows, today marker, legend, lighter empty days */
 .ev-mhead{justify-content:flex-start;gap:var(--s4)}
@@ -94,7 +92,6 @@
 .ev-lg-has{background:#F3F6FC;box-shadow:inset 3px 0 0 var(--red-ui),0 0 0 1px var(--sky-2)}
 .ev-lg-today{border-radius:50%;background:var(--gold)}
 .ev-day{padding:var(--s5);border-radius:var(--r-xl);background:var(--sky)}
-@media (max-width:860px){.ev-cell{min-height:60px}.ev-tlabel{display:none}}
 
 /* v13: hold the space the cards will fill, so the page doesn't jump when they appear (CLS) */
 #evCards:empty{min-height:150vh}

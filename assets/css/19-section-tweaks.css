@@ -13,7 +13,6 @@
 #courses .fd-folders:has(.fd-card[aria-pressed=true]) .fd-card:not([aria-pressed=true]){opacity:.78;filter:saturate(.85);transform:scale(.97)} /* readable while stepped back */
 #courses .fd-folders:has(.fd-card[aria-pressed=true]) .fd-card:not([aria-pressed=true]):hover{opacity:.9;filter:none;transform:scale(.99) translateY(-3px)}
 
-
 /* ===== v6: study visits, more photo, smaller pass in the corner ===== */
 #visits .sv-grid{grid-template-columns:6fr 5fr;align-items:start}
 #visits .sv-photo{aspect-ratio:4/3}
@@ -23,4 +22,4 @@
 #visits .sv-title{font-size:clamp(30px,2.8vw,42px)!important}
 #visits .sv-stage{margin-bottom:48px}
 @media (max-width:1100px){#visits .sv-float{right:12px;bottom:-40px}}
-@media (max-width:860px){#visits .sv-float{position:relative;right:auto;left:auto;bottom:auto;margin:-56px auto 0;max-width:340px}#visits .sv-stage{margin-bottom:0}}
+

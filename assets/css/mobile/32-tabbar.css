@@ -1,0 +1,49 @@
+/* v14 phone/tablet bottom tab bar (30 Nov 2026), markup in partials/tabbar.html, behavior in js/tabbar.js.
+   Five tabs: Home, Courses, Events, Chat, Menu. The navy dot sits in a curved notch and slides to the active tab.
+   The notch is a fixed 84px SVG; its flat sides are pseudo-elements, and the whole strip moves by transform only.
+   Replaces the old two-button bar ("Chat with us" / "Enquire"), which used 72px of screen. Desktop: hidden. */
+.tabbar,.tb-scrim{display:none}
+@media (max-width:860px){
+  .mbar{display:none!important}
+  body{padding-bottom:0}footer{padding-bottom:calc(var(--s6) + 76px + env(safe-area-inset-bottom))!important}  /* bar space inside the navy footer, not a white strip below it */
+  .tabbar{--x:50%;--bh:60px;--ease-tb:cubic-bezier(.32,.72,0,1);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--bh) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);isolation:isolate;will-change:transform;transform:translateZ(0)}
+  .tb-bg{position:absolute;inset:0;overflow:hidden;border-radius:20px 20px 0 0;filter:drop-shadow(0 -6px 16px rgba(20,22,74,.12))}
+  .tb-strip{position:absolute;top:0;bottom:0;left:0;width:84px;transform:translateX(calc(var(--x) - 42px));transition:transform 420ms var(--ease-tb)}
+  .tb-strip::before,.tb-strip::after{content:"";position:absolute;top:0;bottom:0;width:200vw;background:#fff}
+  .tb-strip::before{right:100%}.tb-strip::after{left:100%}
+  .tb-strip svg{display:block;width:84px;height:100%;fill:#fff}
+  .tb-dot{pointer-events:none;position:absolute;top:-24px;left:0;width:50px;height:50px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 3px rgba(201,150,46,.45),0 10px 20px -8px rgba(20,22,74,.6);transform:translateX(calc(var(--x) - 25px));transition:transform 420ms var(--ease-tb)} /* taste-skill-ignore: raised active tab */
+  .tb-item{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;height:var(--bh);padding:9px 2px 0;border:0;background:none;color:#5A5D8C;font:600 11px/1.2 var(--text);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tb-item svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform 420ms var(--ease-tb),color 160ms}
+  .tb-item span{transition:color 160ms}
+  .tb-item.on{color:var(--navy)}
+  .tb-item.on svg{transform:translateY(-21px);color:#fff}
+  .tb-item.on span{font-weight:700}
+  .tb-item:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:14px}
+  .tabbar.still .tb-strip,.tabbar.still .tb-dot,.tabbar.still .tb-item svg{transition:none}
+  .tb-scrim{display:block;position:fixed;inset:0;z-index:48;background:rgba(20,22,74,.32);opacity:0;transition:opacity 240ms ease}
+  .tb-scrim.show{opacity:1}
+  .tb-scrim[hidden]{display:none}
+  /* the chat options and the cookie banner sit above the bar */
+  .cb{bottom:calc(84px + env(safe-area-inset-bottom))!important;z-index:49}  /* under the bar, so the raised Chat dot shows on top like More does */
+  .consent{bottom:calc(80px + env(safe-area-inset-bottom))!important;z-index:52}
+}
+/* tablet: a floating pill instead of an edge-to-edge bar */
+@media (min-width:601px) and (max-width:860px){
+  .tabbar{left:50%;right:auto;width:min(540px,calc(100% - 32px));bottom:calc(12px + env(safe-area-inset-bottom));height:var(--bh);padding-bottom:0;translate:-50% 0}
+  .tb-bg{border-radius:28px}
+  .tb-item{font-size:12px}
+  footer{padding-bottom:calc(var(--s6) + 92px + env(safe-area-inset-bottom))!important}
+  .cb{left:50%!important;right:auto!important;width:min(420px,calc(100% - 32px));translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){
+  .tb-strip,.tb-dot,.tb-item svg,.tb-scrim{transition:none}
+}
+/* v20: chat options stop clear of the raised Chat dot, with the same breathing room as the More sheet */
+@media (max-width:860px){.cb{bottom:calc(98px + env(safe-area-inset-bottom))!important}}
+@media (min-width:601px) and (max-width:860px){.cb{bottom:calc(110px + env(safe-area-inset-bottom))!important}}
+/* v21: chat options sit exactly like the More sheet: same width, same bottom, the raised Chat dot overlaps its edge */
+@media (max-width:860px){.cb{left:8px!important;right:8px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important}}
+@media (min-width:601px) and (max-width:860px){.cb{left:50%!important;right:auto!important;width:min(540px,calc(100% - 32px));bottom:calc(84px + env(safe-area-inset-bottom))!important}}
+/* v22: room under the last chat option so the raised Chat dot never touches the Call card */
+@media (max-width:860px){#cb .cb-panel{padding-bottom:40px!important}  /* 33-menu-sheet.css sets panel padding later */}

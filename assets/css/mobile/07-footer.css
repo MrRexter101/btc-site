@@ -1,0 +1,4 @@
+/* Phone and tablet rules for 07-footer.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){footer .ft-find{grid-template-columns:1fr}}
+@media (max-width:600px){.ft-tag.minor,.ft-note{display:none}.ft-tag.nana{translate:-50% 30%}.ft-here{right:auto;left:2.5%;top:50%;padding:5px 8px;font-size:13px;white-space:nowrap;border-radius:10px 10px 3px 10px}.ft-here small,.ft-long{display:none}.ft-short{display:inline!important}.ft-open{right:auto;left:8px;bottom:8px;min-height:34px;padding:0 10px;font-size:13px}.ft-map{border-radius:var(--r-lg)}}

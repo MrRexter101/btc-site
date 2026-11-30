@@ -1,10 +1,9 @@
 /* BTC site: help pages (/btc-site/help/visa/, /btc-site/help/payments/). */
-.hp-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s8);padding:var(--sec) var(--m);padding-left:max(var(--m),calc((100% - 1280px) / 2));padding-right:max(var(--m),calc((100% - 1280px) / 2));align-items:start}
+.hp-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--s8);padding:var(--sec) var(--m);padding-left:max(var(--m),calc((100% - 1600px) / 2));padding-right:max(var(--m),calc((100% - 1600px) / 2));align-items:start}
 .hp-block{padding-bottom:var(--s5);margin-bottom:var(--s5);border-bottom:1px solid var(--sky-2);scroll-margin-top:96px}
 .hp-block h2{font-size:var(--fs-h3);margin:0 0 var(--s3)}
 .hp-card{position:sticky;top:96px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4);padding:var(--s6);border-radius:var(--r-xl);background:#fff;box-shadow:0 0 0 1px rgba(40,43,120,.07),0 24px 40px -28px rgba(20,22,74,.5)}
 .hp-card h2{font-size:22px;margin:0}
 .hp-card p{margin:0;line-height:1.6;color:var(--mute)}
 .hp-card .ul{min-height:44px;display:inline-flex;align-items:center}
-@media (max-width:860px){.hp-main{grid-template-columns:1fr}.hp-card{position:static;order:-1}}
-@media (max-width:600px){.hp-card{padding:var(--s5)}}
+

@@ -1,5 +1,5 @@
 /* BTC site: contact page (/btc-site/contact/). */
-.ct-methods,.ct-steps{padding:var(--sec) var(--m) 0;padding-left:max(var(--m),calc((100% - 1280px) / 2));padding-right:max(var(--m),calc((100% - 1280px) / 2))}
+.ct-methods,.ct-steps{padding:var(--sec) var(--m) 0;padding-left:max(var(--m),calc((100% - 1600px) / 2));padding-right:max(var(--m),calc((100% - 1600px) / 2))}
 .ct-steps{padding-bottom:var(--sec)}
 .ct-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
 .ct-card{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s2);padding:var(--s6);border-radius:var(--r-xl);background:#fff;scroll-margin-top:96px;box-shadow:0 0 0 1px rgba(40,43,120,.07),0 16px 30px -24px rgba(20,22,74,.4)}
@@ -14,8 +14,6 @@
 .ct-list h3{font-size:20px;margin:0 0 var(--s2)}
 .ct-list p{margin:0;line-height:1.6}
 @media (max-width:1100px){.ct-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ct-wide{grid-column:1/-1}}
-@media (max-width:860px){.ct-list{grid-template-columns:1fr}}
-@media (max-width:600px){.ct-cards{grid-template-columns:1fr}.ct-card{padding:var(--s5)}}
 
 /* v12: QR codes for WhatsApp and LINE */
 .ct-methods .head{margin-bottom:var(--s6)}
@@ -29,8 +27,6 @@
 .ct-qr-card .btn{margin-top:var(--s3);background:var(--c)}
 .ct-card h3{font-size:22px;margin:0}
 .ct-card a:not(.ul){color:var(--navy);font-weight:600}
-@media (max-width:860px){.ct-qr{grid-template-columns:1fr}}
-@media (max-width:600px){.ct-qr-card{grid-template-columns:1fr;justify-items:center;text-align:center}.ct-qr-card figcaption{align-items:center}}
 
 /* v13: room under the cards so the next section never paints over their shadow */
 .ct-methods{padding-bottom:var(--s8)}

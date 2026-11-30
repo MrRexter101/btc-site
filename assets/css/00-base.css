@@ -10,7 +10,7 @@
   --fs-display:clamp(44px,6vw,88px); --fs-h2:clamp(34px,3.9vw,56px); --fs-h3:clamp(20px,1.7vw,24px); --fs-lead:clamp(18px,1.4vw,20px); --fs-body:clamp(16px,1.25vw,18px); --fs-small:15px;
   /* space (4pt) */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
-  --m:clamp(16px,3vw,44px); --sec:clamp(72px,9vw,128px); --sec-sm:clamp(64px,7vw,96px);
+  --m:clamp(16px,3vw,44px); --sec:clamp(64px,6.4vw,92px); --sec-sm:clamp(56px,5vw,76px); /* v15: was 72-128 / 64-96, desktop gaps were 256px between sections */
   /* radius */
   --r-xs:6px; --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:24px;
   /* motion */

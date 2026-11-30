@@ -1,0 +1,117 @@
+/* v14 phone/tablet menu sheet (30 Nov 2026). The Menu tab opens #browseList as a sheet above the tab bar
+   (js/tabbar.js moves it to <body> on screens 860px and under). The course fields stay folded until
+   "Courses" is tapped (js/menu.js), with "View all courses" at the top of that fold.
+   The old "Menu and courses" row and the corner menu button are not needed with the tab bar. */
+@media (max-width:860px){
+  .browse,.navpeek{display:none!important}
+  .sheet{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:49;max-height:min(74svh,640px);overflow:auto;overscroll-behavior:contain;padding:var(--s4) var(--s4) var(--s5);border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(40,43,120,.08),0 -10px 40px -16px rgba(20,22,74,.45);opacity:0;transform:translateY(18px) scale(.98);transform-origin:50% 100%;visibility:hidden;transition:opacity 220ms ease,transform 320ms cubic-bezier(.32,.72,0,1),visibility 0s 320ms} /* taste-skill-ignore: floating sheet needs depth */
+  .sheet.open{opacity:1;transform:none;visibility:visible;transition:opacity 220ms ease,transform 320ms cubic-bezier(.32,.72,0,1),visibility 0s}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 var(--s3)}
+  .sheet-head b{font:800 22px var(--display);color:var(--navy);letter-spacing:-.01em}
+  .sheet-close{width:40px;height:40px;border:0;border-radius:50%;background:var(--sky);color:var(--navy);font:600 22px/1 var(--text);cursor:pointer}
+  .sheet .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0}
+  .sheet .quick a,.sheet .quick button{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--sky);color:var(--navy);font:600 16px var(--text);text-decoration:none;cursor:pointer;text-align:left}
+  .sheet .quick a[aria-current]{background:var(--navy);color:#fff}
+  .sheet .quick .q-courses{grid-column:1/-1}
+  .sheet .quick .q-courses::after{content:"+";font-size:20px;line-height:1;transition:transform 240ms ease}
+  .sheet .quick .q-courses[aria-expanded="true"]{background:var(--navy);color:#fff}
+  .sheet .quick .q-courses[aria-expanded="true"]::after{transform:rotate(45deg)}
+  .sheet .mfields{grid-column:1/-1;padding:var(--s2) 4px 0}
+  .sheet .mfields[hidden]{display:none}
+  .sheet .mfields-all{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-bottom:var(--s2);padding:0 16px;border-radius:14px;background:var(--red-ui);color:#fff;font-weight:700;text-decoration:none}
+  .sheet details{border-bottom:1px solid var(--sky-2)}
+  .sheet summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--navy);cursor:pointer}
+  .sheet details a{display:flex;align-items:center;min-height:44px;padding-left:12px;color:var(--ink);text-decoration:none}
+  .sheet .q-enquire{grid-column:1/-1;justify-content:center!important;background:var(--red-ui)!important;color:#fff!important;font-weight:700!important}
+}
+@media (min-width:601px) and (max-width:860px){
+  .sheet{left:50%;right:auto;width:min(540px,calc(100% - 32px));translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.sheet,.sheet.open{transition:none}}
+
+/* v16 (30 Nov 2026): menu and chat share one sheet look on phones and tablets: solid white card, grab handle,
+   title row, and soft tiles with an icon chip. The current page is navy with a gold chip. */
+@media (max-width:860px){
+  .sheet,#cb .cb-panel{border-radius:26px;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px rgba(40,43,120,.06),0 -12px 44px -14px rgba(20,22,74,.5)} /* taste-skill-ignore: floating sheet needs depth */
+  .sheet{padding-top:22px}
+  .sheet::before,#cb .cb-panel::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#D9DEEC}
+  .sheet-head{align-items:flex-start;margin-bottom:var(--s4)}
+  .sheet-head small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--mute)}
+  .sheet .quick{gap:10px}
+  .sheet .quick a,.sheet .quick button{justify-content:flex-start;gap:12px;min-height:58px;padding:8px 14px 8px 8px;border-radius:16px;background:#F5F7FC;box-shadow:inset 0 0 0 1px rgba(40,43,120,.06);transition:background 160ms,transform 160ms}
+  .sheet .quick a:active,.sheet .quick button:active{transform:scale(.98)}
+  .q-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(20,22,74,.12)}
+  .q-ico svg{width:20px;height:20px;display:block}
+  .sheet .quick a[aria-current]{background:var(--navy);color:#fff;box-shadow:none}
+  .sheet .quick a[aria-current] .q-ico{background:var(--gold);color:#fff;box-shadow:none}
+  .sheet .quick .q-courses::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);font-size:0}
+  .sheet .quick .q-courses[aria-expanded="true"]{background:var(--navy);color:#fff}
+  .sheet .quick .q-courses[aria-expanded="true"] .q-ico{background:var(--gold);color:#fff}
+  .sheet .quick .q-courses[aria-expanded="true"]::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  .sheet .mfields{padding:4px 2px 6px}
+  .sheet .mfields-all{border-radius:16px}
+  .sheet .quick .q-enquire{justify-content:space-between!important;min-height:56px;padding:0 20px!important;border-radius:16px;box-shadow:0 14px 26px -16px rgba(208,28,28,.8)!important;font-size:17px!important}
+  /* chat options: same card, tiles and handle */
+  #cb .cb-panel{position:relative;padding:24px 14px 14px}
+  #cb .cb-head{align-items:center;margin:0 0 14px 4px}
+  #cb .cb-head img{width:46px;margin:0}
+  #cb .cb-head b{font-size:20px}
+  #cb .cb-list{gap:10px}
+  #cb .cb-list a{min-height:60px;padding:8px 14px 8px 8px;border-radius:16px;background:#F5F7FC;box-shadow:inset 0 0 0 1px rgba(40,43,120,.06)}
+  #cb .cb-list a:hover{transform:none}
+  #cb .cb-list i{width:42px;height:42px;border-radius:12px}
+  #cb .cb-list a::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid #9AA1C2;border-top:2px solid #9AA1C2;transform:rotate(45deg)}
+}
+@media (min-width:861px){.q-ico{display:none}}
+
+/* v17: course fields inside "More": soft cards with a count pill and chevron; no visible scrollbar */
+@media (max-width:860px){
+  .sheet{scrollbar-width:none}
+  .sheet::-webkit-scrollbar{display:none}
+  .sheet .mfields{margin-top:2px;padding:8px;border-radius:20px;background:#F5F7FC;box-shadow:inset 0 0 0 1px rgba(40,43,120,.06)}
+  .sheet .mfields-all{justify-content:space-between;min-height:52px;margin:0 0 8px;padding:0 8px 0 16px;background:var(--navy);color:#fff;font-size:16px}
+  .sheet .mfields-all span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--gold);color:#fff}
+  .sheet details{margin:0 0 6px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(20,22,74,.08)}
+  .sheet details:last-child{margin-bottom:0}
+  .sheet summary{gap:10px;min-height:52px;padding:0 14px;list-style:none}
+  .sheet summary::-webkit-details-marker{display:none}
+  .sheet summary .mf-n{flex:1;min-width:0;font-size:15px;line-height:1.25}
+  .sheet summary .mf-c{flex:none;min-width:34px;padding:3px 8px;border-radius:999px;background:var(--sky);color:var(--navy);font:700 12px/1.3 var(--text);font-style:normal;text-align:center}
+  .sheet summary::after{content:"";flex:none;width:8px;height:8px;margin-left:2px;border-right:2px solid #9AA1C2;border-bottom:2px solid #9AA1C2;transform:rotate(45deg) translate(-2px,-2px);transition:transform 200ms}
+  .sheet details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  .sheet details[open] summary .mf-c{background:var(--navy);color:#fff}
+  .sheet details[open]{box-shadow:0 0 0 1.5px rgba(40,43,120,.14),0 10px 20px -14px rgba(20,22,74,.4)}
+  .sheet details a{position:relative;min-height:42px;margin:0 8px;padding:0 8px 0 22px;border-radius:10px;font-size:15px;color:var(--ink)}
+  .sheet details a::before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--gold)}
+  .sheet details a:last-child{margin-bottom:8px;color:var(--red-ui);font-weight:700}
+  .sheet details a:last-child::before{display:none}
+  .sheet details a:last-child b{font-weight:700}
+  .sheet details a:active{background:var(--sky)}
+}
+/* course links inside a field are plain list rows, not big tiles (they sit inside .quick, so reset the tile style) */
+@media (max-width:860px){
+  .sheet .quick details a{display:flex;align-items:center;justify-content:flex-start;min-height:42px;margin:0 8px;padding:6px 8px 6px 22px;border-radius:10px;background:none;box-shadow:none;font:500 15px/1.35 var(--text);color:var(--ink)}
+  .sheet .quick details a:last-child{margin-bottom:8px;color:var(--red-ui);font-weight:700}
+  .sheet .quick details a:active{background:var(--sky);transform:none}
+}
+@media (max-width:860px){.sheet .quick .mfields-all{background:var(--navy);color:#fff;box-shadow:none}}
+/* v18: the gold dot is part of the row (not floating), so it lines up with the first line of every course name */
+@media (max-width:860px){
+  .sheet .quick details a{align-items:flex-start;gap:10px;padding:10px 8px 10px 10px}
+  .sheet .quick details a::before{position:static;flex:none;width:6px;height:6px;margin:.55em 0 0;border-radius:50%;background:var(--gold)}
+  .sheet .quick details a:last-child{align-items:center}
+}
+
+/* v19: Home, Courses and Events live in the bar, so More leaves them out. The course fields are their own sheet
+   (#courseSheet), opened by the Courses tab. Rows inside it get the same list look as before. */
+@media (max-width:860px){
+  .sheet .q-dup{display:none!important}
+  .csheet .mfields{margin:0}
+  .csheet details a{display:flex;align-items:flex-start;gap:10px;min-height:42px;margin:0 8px;padding:10px 8px 10px 10px;border-radius:10px;background:none;font:500 15px/1.35 var(--text);color:var(--ink);text-decoration:none}
+  .csheet details a::before{position:static;flex:none;width:6px;height:6px;margin:.55em 0 0;border-radius:50%;background:var(--gold)}
+  .csheet details a:last-child{align-items:center;margin-bottom:8px;color:var(--red-ui);font-weight:700}
+  .csheet details a:last-child::before{display:none}
+  .csheet details a:active{background:var(--sky)}
+  .csheet .mfields-all{display:flex;align-items:center;border-radius:16px;text-decoration:none}
+}
+@media (min-width:601px) and (max-width:860px){.csheet{left:50%;right:auto;width:min(540px,calc(100% - 32px));translate:-50% 0}}

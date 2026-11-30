@@ -1,0 +1,4 @@
+/* Phone and tablet rules for 21-reviews.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:600px){.rv-list{grid-template-columns:1fr}.rv-score{min-height:0;padding:var(--s5)}.rv-masc{height:110px!important}}
+@media (max-width:600px){.rv-track li{width:168px;height:92px;padding:8px 10px;border-radius:14px}}

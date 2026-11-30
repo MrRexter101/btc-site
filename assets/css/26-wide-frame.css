@@ -1,0 +1,16 @@
+/* v15 (30 Nov 2026): one content frame for the whole site on big monitors.
+   Inner pages cap their content at 1600px; on screens wider than about 1700px the header, homepage sections,
+   shared sections and footer now use the same cap, so every title and the logo start on one line.
+   Below 1700px nothing here applies (everything already starts at the page margin, --m). */
+@media (min-width:1700px){
+  .bar,.cats>ul,
+  main>section:not(.pg-hero),body>header.hero,
+  .pt,.rv,#enquire,footer{
+    padding-left:max(var(--m),calc((100% - 1600px) / 2))!important;   /* !important: homepage sections set padding by #id */
+    padding-right:max(var(--m),calc((100% - 1600px) / 2))!important;
+  }
+  main>section.fq2-all{padding-left:0!important;padding-right:0!important}  /* its groups carry the frame themselves */
+  #gallery .head,#gallery .gl-all{padding-left:0;padding-right:0}
+  #gallery .gl-grid{margin-left:0;margin-right:0}  /* the section now holds the frame; these had their own page margin */
+  .mega{left:max(var(--m),calc((100% - 1600px) / 2));right:max(var(--m),calc((100% - 1600px) / 2))}
+}

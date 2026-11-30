@@ -11,13 +11,13 @@ const CHAT=[
 (()=>{const cb=document.getElementById('cb'),btn=document.getElementById('cbBtn'),list=document.getElementById('cbList');
  list.innerHTML=CHAT.map(o=>`<a href="${o.href}" ${o.href.startsWith('http')?'target="_blank" rel="noopener"':''}><i style="--c:${o.c}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${o.ico}</svg></i><span><b>${esc(o.label)}</b><small>${esc(o.sub)}</small></span></a>`).join('');
  const panel=document.getElementById('cbPanel');panel.hidden=true;let t;
- const phoneBtn=document.getElementById('mbarChat');
+ const phoneBtn=document.getElementById('tbChat');
  const set=o=>{clearTimeout(t);btn.setAttribute('aria-expanded',o);if(phoneBtn)phoneBtn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close chat options':'Chat with us');
   if(o){panel.hidden=false;void panel.offsetWidth;cb.classList.add('open','seen');list.querySelector('a').focus({preventScroll:true})}
   else{cb.classList.remove('open');t=setTimeout(()=>{panel.hidden=true},300)}};
  const toggle=()=>set(!cb.classList.contains('open'));
  btn.addEventListener('click',toggle);
- if(phoneBtn)phoneBtn.addEventListener('click',toggle); // phones open the options from the bottom bar
+ if(phoneBtn)phoneBtn.addEventListener('click',toggle); // phones/tablets open the options from the Chat tab (js/tabbar.js)
  document.addEventListener('click',e=>{if(cb.classList.contains('open')&&!cb.contains(e.target)&&!(phoneBtn&&phoneBtn.contains(e.target)))set(false)});
  addEventListener('keydown',e=>{if(e.key==='Escape'&&cb.classList.contains('open')){set(false);(btn.offsetParent?btn:phoneBtn).focus()}});
 })();

@@ -1,0 +1,9 @@
+/* Phone and tablet rules for pages/field.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  .fl-main{grid-template-columns:1fr;gap:var(--s5)}
+  .fl-others{position:static;flex-direction:row;overflow-x:auto;padding:6px;scrollbar-width:none}
+  .fl-others b{display:none}
+  .fl-others a{flex:none}
+  .fl-list{grid-template-columns:1fr}
+}

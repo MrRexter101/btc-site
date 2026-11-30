@@ -70,6 +70,6 @@
 @media (max-width:1520px){.bar .tel span{display:none}} /* number shows as an icon until there is room */
 @media (max-width:1240px){.mainnav svg{display:none}.mainnav>a,.mainnav>button{padding:0 9px}}
 @media (max-width:1100px){.mainnav,.bar-sep,.mega{display:none!important}.bar .tel span{display:inline}}
-@media (max-width:860px){.topcard{border-radius:0 0 16px 16px}.bar{padding:8px 12px}.bar .logo{height:34px}.bar .tel{display:none}.navpeek{top:10px;left:10px}}
+
 @media (prefers-reduced-motion:reduce){.cats,.cats>ul{transition:none}}
 .cats>ul[hidden]{display:none}

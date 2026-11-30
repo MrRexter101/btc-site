@@ -1,0 +1,23 @@
+/* Phone and tablet rules for 13-week.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  #week .wk-acc{flex-direction:column;height:auto;padding-bottom:0}
+  #week .wk-st{flex:0 0 auto;height:auto;transition:none}
+  #week .wk-st::after{display:none}
+  #week .wk-card{height:auto}
+  #week .wk-nm{position:relative;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 20px}
+  #week .wk-ico{position:static;margin:0;flex:none}
+  #week .wk-t{position:static;transform:none;translate:none;flex:1}
+  #week .wk-n{position:static;width:auto;opacity:.7}
+  #week .wk-st.open .wk-t,#week .wk-st.open .wk-n,#week .wk-st.open .wk-ico{opacity:1}
+  #week .wk-st.open{box-shadow:0 24px 48px -24px rgba(20,22,74,.35);border-radius:var(--r-lg)}
+  #week .wk-body{position:relative;width:auto;grid-template-columns:1fr;padding:0 var(--s5) var(--s5);display:none;transform:none;gap:var(--s4)}
+  #week .wk-st.open .wk-body{display:grid}
+  #week .wk-body h3{display:none}
+  #week .wk-ph{aspect-ratio:3/2;order:-1}
+  #week .wk-body p{max-width:none;margin-top:0}
+  #week .wk-txt small{margin-top:var(--s3)}
+  #week .wk-masc{height:120px!important;margin:var(--s3) 0 0}
+}
+@media (max-width:600px){#week .wk-dots em{display:none}#week .wk-track{height:24px}}
+@media (max-width:860px){#week .wk-body p.wk-say{max-width:none}#week .wk-txt .wk-masc{height:110px!important;margin:var(--s3) 0 0 4px}}

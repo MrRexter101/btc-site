@@ -36,7 +36,14 @@ const br=document.getElementById('browse'),bl=document.getElementById('browseLis
 const HOME=(document.querySelector('#mainnav a[data-nav=home]')||{getAttribute:()=>'/'}).getAttribute('href'); /* '/' here, '/btc-site/' on the GitHub review copy */
 const QUICK=[[HOME,'Home'],['/btc-site/about/','About'],['/btc-site/courses/','Courses'],['/btc-site/events/','Events'],['/btc-site/gallery/','Gallery'],['/btc-site/blog/','Blog'],['/btc-site/faqs/','FAQs'],['/btc-site/contact/','Contact Us']]; /* real pages (they were homepage anchors from the one-page mockup) */
 const here=location.pathname.replace(/index\.html$/,'');
-bl.innerHTML=`<div class="quick">${QUICK.map(([h,t])=>`<a href="${h}"${here===h?' aria-current="page"':''}>${t}</a>`).join('')}</div>`+G.map(g=>{const d=groupData(g);return `<details><summary>${esc(g[1])} · ${d.total}</summary>${d.links.slice(0,6).map(l=>`<a href="#courses" data-field="${l[2]}">${esc(l[0])}</a>`).join('')}<a href="#courses" data-field="${d.fs[0][0]}"><b>All ${esc(g[1].toLowerCase())} courses →</b></a></details>`}).join('');
+/* v14: "Courses" is a toggle; the six fields stay folded until it is tapped, with "View all courses" first */
+/* v16: each item carries the same line icon as the desktop menu (copied from #mainnav, so there is one source) */
+const NAV={Home:'home',About:'about',Courses:'courses',Events:'events',Gallery:'gallery',Blog:'blog',FAQs:'faqs','Contact Us':'contact'};
+const ico=t=>{const v=document.querySelector(`#mainnav [data-nav="${NAV[t]}"] svg`);return `<span class="q-ico" aria-hidden="true">${v?v.outerHTML:''}</span>`};
+const q=([h,t])=>h==='/btc-site/courses/'?`<button type="button" class="q-courses" aria-expanded="false" aria-controls="mfields">${ico(t)}<span class="q-t">Courses</span></button>`:`<a href="${h}"${here===h?' aria-current="page"':''}>${ico(t)}<span class="q-t">${t}</span></a>`;
+bl.innerHTML=`<div class="quick">${QUICK.map(q).join('')}<div class="mfields" id="mfields" hidden><a class="mfields-all" href="/btc-site/courses/">View all courses <span aria-hidden="true">→</span></a>`+G.map(g=>{const d=groupData(g);return `<details><summary><span class="mf-n">${esc(g[1])}</span><em class="mf-c">${d.total}</em></summary>${d.links.slice(0,6).map(l=>l[3]?`<a href="/btc-site/courses/${encodeURIComponent(l[3])}/">${esc(l[0])}</a>`:`<a href="/btc-site/courses/?field=${l[2]}" data-field="${l[2]}">${esc(l[0])}</a>`).join('')}<a href="/btc-site/courses/?field=${d.fs[0][0]}" data-field="${d.fs[0][0]}"><b>All ${esc(g[1].toLowerCase())} courses →</b></a></details>`}).join('')+`</div></div>`; /* v23: course rows open their course page; real hrefs so they work without JS */
+const qc=bl.querySelector('.q-courses'),mf=bl.querySelector('#mfields');
+qc.addEventListener('click',()=>{const o=qc.getAttribute('aria-expanded')!=='true';qc.setAttribute('aria-expanded',o);mf.hidden=!o;if(o)mf.scrollIntoView({block:'nearest',behavior:'smooth'})});
 bb.addEventListener('click',()=>{const o=br.classList.toggle('open');bb.setAttribute('aria-expanded',o)});
-bl.addEventListener('click',e=>{if(e.target.closest('.quick a')){br.classList.remove('open');bb.setAttribute('aria-expanded','false');return}jump(e)});})();
+bl.addEventListener('click',e=>{if(e.target.closest('.quick>a,.mfields-all')){br.classList.remove('open');bb.setAttribute('aria-expanded','false');return}jump(e)});})();
 });

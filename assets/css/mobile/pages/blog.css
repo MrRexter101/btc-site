@@ -1,0 +1,7 @@
+/* Phone and tablet rules for pages/blog.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.bl-feat{grid-template-columns:1fr;gap:var(--s4)}}
+@media (max-width:600px){.bl-grid{grid-template-columns:1fr}.bl-plan{padding:var(--s5)}}
+@media (max-width:600px){.bp-hero h1{font-size:28px;line-height:1.1}.bl-feat h2{font-size:26px}}
+/* v20: featured photo fills the card width on phones/tablets (it was capped at 420px and left a gap) */
+@media (max-width:860px){.bl-feat-media{max-width:none;width:100%;aspect-ratio:16/10;overflow:hidden}.bl-feat-media img{width:100%;height:100%!important;object-fit:cover}}

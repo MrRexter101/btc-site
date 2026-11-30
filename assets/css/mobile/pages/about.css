@@ -1,0 +1,6 @@
+/* Phone and tablet rules for pages/about.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.ab-intro-grid{grid-template-columns:1fr}.ab-list li{grid-template-columns:80px minmax(0,1fr)}}
+@media (max-width:600px){.ab-cards{grid-template-columns:1fr}.ab-list li{grid-template-columns:1fr;gap:var(--s2)}.ab-list li>*,.ab-list li::before{grid-column:1;grid-row:auto}.ab-team-in{padding:var(--s5)}}
+@media (max-width:600px){.ab-pins,.ab-col{gap:var(--s2)}.ab-col{height:440px}}
+@media (max-width:600px){.ab-faces{grid-template-columns:repeat(3,minmax(0,1fr))}.ab-faces img{width:72px;height:72px!important}}

@@ -29,8 +29,6 @@
 .sv2-q summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sv2-q p{margin:0 0 var(--s4);max-width:64ch;line-height:1.6}
 @media (max-width:1100px){.sv2-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:860px){.sv2-big li{grid-template-columns:1fr;gap:var(--s2)}}
-@media (max-width:600px){.sv2-flow{grid-template-columns:1fr}}
 
 /* recent visits and questions: heading left, content right on wide screens */
 @media (min-width:1101px){

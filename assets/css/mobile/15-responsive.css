@@ -1,0 +1,47 @@
+/* Phone and tablet rules for 15-responsive.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  .bar{padding:8px var(--m)}
+  .bar .logo{height:36px}
+  .bar .tel{display:none}
+  .hero{grid-template-columns:minmax(0,1fr);gap:var(--s5);padding-top:var(--s2)}
+  .search{max-width:100%}
+  .hero .copy{padding:var(--s5) 0 0}
+  .hero .media{min-height:0;aspect-ratio:4/3;border-radius:18px}
+  .frame{padding:10px;border-radius:26px}
+  .hero>.copy{order:0}.hero>.frame{order:2}
+  .watwrap{position:relative;order:1;left:auto;bottom:auto;width:100%;height:150px;margin:-8px 0 -40px}
+  .cal .month .list{grid-auto-rows:minmax(140px,auto)}
+  .hero h1{font-size:11.4vw}
+  .media .cap{left:12px;bottom:12px;max-width:calc(100% - 76px);padding:10px 14px 12px;font-size:14px}
+  .media .cap b{font-size:17px}
+  .media .pause{right:12px;bottom:12px;width:44px;height:44px}
+  .trust{grid-template-columns:1fr;gap:0}
+  .cal{grid-template-columns:minmax(0,1fr)}
+  .entry .go{opacity:1;transform:none}
+  .facts{grid-template-columns:1fr;gap:var(--s5);margin-top:var(--s7)}
+  .acc{flex-direction:column;height:auto}
+  .stage{flex:0 0 auto;min-height:60px}
+  .stage .nm{position:static;transform:none;translate:none;width:100%;text-align:left;padding:0 20px;min-height:60px}
+  .stage.open .nm{display:none}
+  .stage .body{position:relative;width:auto;grid-template-columns:1fr;padding:var(--s5);display:none;transform:none}
+  .stage.open .body{display:grid}
+  .stage .body img{aspect-ratio:3/2;height:auto!important}
+  .reel{grid-template-columns:1fr 1fr;gap:var(--s4) var(--s3)}
+  .reel .ph{border-radius:var(--r)}
+  .reel figcaption{font-size:14px}
+  footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  footer .name{font-size:10.4vw}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -8px 24px -16px rgba(20,22,74,.4);transition:transform var(--d4) var(--ease)} /* taste-skill-ignore: overlay, focus ring or open state */
+  .mbar.hide{transform:translateY(110%)}
+  .mbar a,.mbar button{flex:1;min-height:48px;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .mbar .chat{background:var(--navy)}
+  body{padding-bottom:72px}
+}
+@media (max-width:600px){
+  .course{grid-template-columns:72px minmax(0,1fr);padding:var(--s3)}
+  .course .ph{grid-row:span 4;width:72px;height:72px}
+  .course .t{font-size:18px}
+  .course .go{grid-column:2;grid-row:auto;padding:0;font-size:15px}
+
+}

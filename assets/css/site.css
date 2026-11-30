@@ -11,7 +11,7 @@
   --fs-display:clamp(44px,6vw,88px); --fs-h2:clamp(34px,3.9vw,56px); --fs-h3:clamp(20px,1.7vw,24px); --fs-lead:clamp(18px,1.4vw,20px); --fs-body:clamp(16px,1.25vw,18px); --fs-small:15px;
   /* space (4pt) */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
-  --m:clamp(16px,3vw,44px); --sec:clamp(72px,9vw,128px); --sec-sm:clamp(64px,7vw,96px);
+  --m:clamp(16px,3vw,44px); --sec:clamp(64px,6.4vw,92px); --sec-sm:clamp(56px,5vw,76px); /* v15: was 72-128 / 64-96, desktop gaps were 256px between sections */
   /* radius */
   --r-xs:6px; --r-sm:8px; --r:12px; --r-lg:16px; --r-xl:24px;
   /* motion */
@@ -204,6 +204,11 @@ html{scrollbar-gutter:stable}
 .entry:hover .go,.entry:focus-visible .go{opacity:1;transform:none;background:var(--red-ui);color:#fff}
 /* month switch and "see all" link: tablets and phones only */
 .cal-tabs,.cal-all{display:none}
+
+
+/* ---- mobile/04-calendar.css ---- */
+/* Phone and tablet rules for 04-calendar.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
 @media (max-width:860px){
   .cal-tabs{display:flex;gap:6px;margin-top:var(--s6);padding:5px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(40,43,120,.08)}
   .cal-tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--navy);font:600 15px var(--text);cursor:pointer;transition:background var(--d2),color var(--d2)}
@@ -276,6 +281,19 @@ html{scrollbar-gutter:stable}
 .gl-panel.on .gl-p-body>*:nth-child(4){animation-delay:160ms}
 @keyframes gl-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:1100px){#gallery .gl-grid{gap:var(--s4)}}
+
+@media (prefers-reduced-motion:reduce){
+  #gallery .gl-card,#gallery .gl-card img,.gl-scrim{transition:none}
+  #gallery .gl-card:hover{transform:none}#gallery .gl-card:hover img{transform:none}
+  .gl-panel.on .gl-p-body>*{animation:none}
+}
+
+/* v11: the section now leads to the blog */
+#gallery .gl-all{margin:var(--s7) 0 0;padding:0 var(--m);text-align:center}
+
+/* ---- mobile/05-gallery.css ---- */
+/* Phone and tablet rules for 05-gallery.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
 @media (max-width:860px){#gallery .gl-grid{grid-template-columns:1fr 1fr;gap:var(--s3)}#gallery .gl-over{left:var(--s3);right:var(--s3);bottom:var(--s3)}.gl-panel .gl-p-body{padding:var(--s5)}}
 @media (max-width:600px){
   #gallery .gl-grid{grid-template-columns:1fr}
@@ -285,14 +303,6 @@ html{scrollbar-gutter:stable}
   .gl-panel .gl-p-photo{height:46vh}.gl-p-over{left:var(--s5);right:var(--s5)}
   .gl-stats{gap:var(--s3)}
 }
-@media (prefers-reduced-motion:reduce){
-  #gallery .gl-card,#gallery .gl-card img,.gl-scrim{transition:none}
-  #gallery .gl-card:hover{transform:none}#gallery .gl-card:hover img{transform:none}
-  .gl-panel.on .gl-p-body>*{animation:none}
-}
-
-/* v11: the section now leads to the blog */
-#gallery .gl-all{margin:var(--s7) 0 0;padding:0 var(--m);text-align:center}
 
 /* ---- 06-enquire.css ---- */
 /* BTC homepage: 3-step enquiry form.
@@ -390,13 +400,7 @@ html{scrollbar-gutter:stable}
 #enquire .eq-done p{margin:var(--s2) 0 0;color:#DDE3F3}
 
 @media (max-width:1100px){#enquire .eq-grid{grid-template-columns:1fr;gap:var(--s6)}}
-@media (max-width:600px){
-  #enquire .eq-card{padding:var(--s5) var(--s4);border-radius:var(--r-lg)}
-  #enquire .eq-p{grid-template-columns:1fr}
-  #enquire .eq-steps span{font-size:12px}
-  #enquire .eq-nav .btn,#enquire .eq-back{flex:1}
-  #enquire .eq-back[hidden]+.btn{flex:1}
-}
+
 @media (prefers-reduced-motion:reduce){
   #enquire .eq-p.in-r,#enquire .eq-p.in-l,#enquire .eq-sum b.pop{animation:none}
   #enquire .eq-fill{transition:none}
@@ -407,6 +411,18 @@ html{scrollbar-gutter:stable}
 #enquire .eq-masc img{flex:none;width:auto;height:150px!important;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))}
 #enquire .eq-masc span{position:relative;align-self:flex-start;margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:16px;background:#fff;color:var(--navy);font:700 16px/1.35 var(--display);max-width:22ch}
 #enquire .eq-masc span::before{content:"";position:absolute;left:-10px;top:18px;border:10px solid transparent;border-left:0;border-right-color:#fff}
+
+
+/* ---- mobile/06-enquire.css ---- */
+/* Phone and tablet rules for 06-enquire.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:600px){
+  #enquire .eq-card{padding:var(--s5) var(--s4);border-radius:var(--r-lg)}
+  #enquire .eq-p{grid-template-columns:1fr}
+  #enquire .eq-steps span{font-size:12px}
+  #enquire .eq-nav .btn,#enquire .eq-back{flex:1}
+  #enquire .eq-back[hidden]+.btn{flex:1}
+}
 @media (max-width:600px){#enquire .eq-masc img{height:110px!important}#enquire .eq-masc span{font-size:15px}}
 @media (max-width:600px){#enquire .eq-ways a{font-size:17px}}
 
@@ -456,14 +472,23 @@ footer .ft-info .btn:hover{background:var(--sky);box-shadow:none}
 .ft-map:hover .ft-open{background:var(--red-ui);color:#fff}
 .ft-map:focus-visible{outline:3px solid var(--gold-ink);outline-offset:4px}
 .ft-note{position:absolute;z-index:2;left:14px;bottom:12px;font-size:13px;color:var(--mute)}
-@media (max-width:860px){footer .ft-find{grid-template-columns:1fr}}
-@media (max-width:600px){.ft-tag.minor,.ft-note{display:none}.ft-tag.nana{translate:-50% 30%}.ft-here{right:auto;left:2.5%;top:50%;padding:5px 8px;font-size:13px;white-space:nowrap;border-radius:10px 10px 3px 10px}.ft-here small,.ft-long{display:none}.ft-short{display:inline!important}.ft-open{right:auto;left:8px;bottom:8px;min-height:34px;padding:0 10px;font-size:13px}.ft-map{border-radius:var(--r-lg)}}
+
 @media (prefers-reduced-motion:reduce){.ft-walk,.ft-pulse,.ft-here{animation:none}.ft-pulse{opacity:.5}}
 /* room under the last footer line, so the chat button never covers "Back to top" */
 @media (min-width:861px){footer{padding-bottom:calc(var(--s6) + 84px)}}
 /* v12: long emails and addresses wrap instead of pushing the columns to the screen edge */
 footer a,footer p{overflow-wrap:anywhere}
 footer .cols>div{min-width:0}
+
+/* v16: client tagline under the big name, same wording and accent as the homepage hero */
+footer .tagline{display:flex;flex-wrap:wrap;align-items:baseline;gap:.3em;margin:var(--s3) 0 0;font:800 clamp(22px,2.6vw,40px)/1.15 var(--display);letter-spacing:-.02em;color:#C9D2EC}
+footer .tagline em{font-style:normal;color:var(--gold-ink);text-decoration:underline;text-decoration-color:rgba(231,196,119,.6);text-decoration-thickness:3px;text-underline-offset:8px}
+
+/* ---- mobile/07-footer.css ---- */
+/* Phone and tablet rules for 07-footer.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){footer .ft-find{grid-template-columns:1fr}}
+@media (max-width:600px){.ft-tag.minor,.ft-note{display:none}.ft-tag.nana{translate:-50% 30%}.ft-here{right:auto;left:2.5%;top:50%;padding:5px 8px;font-size:13px;white-space:nowrap;border-radius:10px 10px 3px 10px}.ft-here small,.ft-long{display:none}.ft-short{display:inline!important}.ft-open{right:auto;left:8px;bottom:8px;min-height:34px;padding:0 10px;font-size:13px}.ft-map{border-radius:var(--r-lg)}}
 
 /* ---- 08-chat.css ---- */
 /* BTC homepage: chat button, bottom right.
@@ -495,9 +520,15 @@ footer .cols>div{min-width:0}
 .cb-list small{display:block;font-size:13px;color:var(--mute)}
 .cb.open .cb-list a{animation:rise var(--d3) var(--ease) backwards}
 .cb.open .cb-list a:nth-child(2){animation-delay:40ms}.cb.open .cb-list a:nth-child(3){animation-delay:80ms}.cb.open .cb-list a:nth-child(4){animation-delay:120ms}
-@media (max-width:860px){.cb{right:14px;bottom:84px}.cb-btn{width:54px;height:54px}}
+
 @media (prefers-reduced-motion:reduce){.cb-dot{animation:none}.cb-panel,.cb-btn svg{transition:none}}
 /* phones: no floating button; the bottom bar's "Chat with us" opens the same options as a sheet */
+
+
+/* ---- mobile/08-chat.css ---- */
+/* Phone and tablet rules for 08-chat.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.cb{right:14px;bottom:84px}.cb-btn{width:54px;height:54px}}
 @media (max-width:860px){
   .cb{left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));align-items:stretch}
   .cb-btn{display:none}
@@ -545,6 +576,24 @@ footer .cols>div{min-width:0}
   #why .why-fact:hover p{color:#fff}
 }
 @media (max-width:1100px){#why .why-grid{gap:var(--s5)}}
+
+@media (prefers-reduced-motion:reduce){#why .why-fact,#why .why-fact::after,#why .why-fact b{transition:none}}
+/* facts sit under the statement on the left (v6 layout) */
+#why .why-left{display:flex;flex-direction:column;gap:var(--s7);align-self:center}
+#why .why-left .why-facts{margin-top:0;grid-template-columns:1fr;gap:0}
+#why .why-left .why-fact{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:var(--s4);align-items:center;padding:var(--s4) 0}
+#why .why-left .why-fact b{font-size:clamp(34px,3.2vw,50px)}
+#why .why-left .why-fact p{margin:0;max-width:34ch}
+#why .why-stage{height:clamp(480px,46vw,660px)}
+
+/* 860px and under: the photos become a swipe row; the next photo peeks in so it reads as scrollable */
+
+/* v11: link to the About page */
+#why .why-more{margin:var(--s6) 0 0}
+
+/* ---- mobile/10-why.css ---- */
+/* Phone and tablet rules for 10-why.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
 @media (max-width:860px){
   #why .why-grid{grid-template-columns:1fr}
   #why .why-stage{height:min(112vw,520px);order:2}
@@ -558,25 +607,19 @@ footer .cols>div{min-width:0}
   #why .why-statement{font-size:24px}
   #why .why-frame{width:68%}
 }
-@media (prefers-reduced-motion:reduce){#why .why-fact,#why .why-fact::after,#why .why-fact b{transition:none}}
-/* facts sit under the statement on the left (v6 layout) */
-#why .why-left{display:flex;flex-direction:column;gap:var(--s7);align-self:center}
-#why .why-left .why-facts{margin-top:0;grid-template-columns:1fr;gap:0}
-#why .why-left .why-fact{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:var(--s4);align-items:center;padding:var(--s4) 0}
-#why .why-left .why-fact b{font-size:clamp(34px,3.2vw,50px)}
-#why .why-left .why-fact p{margin:0;max-width:34ch}
-#why .why-stage{height:clamp(480px,46vw,660px)}
 @media (max-width:860px){#why .why-left{display:contents}#why .why-left .why-facts{order:3}#why .why-left .why-fact{grid-template-columns:104px 1fr;gap:var(--s3)}#why .why-left .why-fact b{font-size:32px}}
-/* 860px and under: the photos become a swipe row; the next photo peeks in so it reads as scrollable */
 @media (max-width:860px){
   #why .why-stage{display:flex;gap:12px;height:auto;margin:0 calc(-1 * var(--m));padding:4px var(--m) 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--m);scrollbar-width:none;-webkit-mask-image:none;mask-image:none;contain:none}
   #why .why-stage::-webkit-scrollbar{display:none}
   #why .why-mark{display:none}
   #why .why-frame{position:relative;left:auto;top:auto;flex:0 0 78%;width:auto;opacity:1;transform:none;scroll-snap-align:start;will-change:auto}
 }
-
-/* v11: link to the About page */
-#why .why-more{margin:var(--s6) 0 0}
+/* v16: auto-gliding photo row (js/why.js 'why-row') with soft fades at both edges */
+@media (max-width:860px){
+  #why .why-stage.why-glide{scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
+  #why .why-stage.why-glide .why-frame{flex-basis:72%}
+}
+@media (min-width:861px){#why .why-clone{display:none}}
 
 /* ---- 11-finder.css ---- */
 /* BTC homepage: course finder.
@@ -674,6 +717,30 @@ footer .cols>div{min-width:0}
 @keyframes fdIn{from{opacity:0;transform:translateY(10px)}}
 
 @media (max-width:1100px){#courses .fd-app{grid-template-columns:248px minmax(0,1fr)}#courses .fd-main{padding:var(--s5)}}
+
+/* course table becomes cards below 1000px, so dates and fees never wrap */
+@media (max-width:1000px){
+ #courses .fd-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ #courses .fd-table,#courses .fd-table tbody{display:block}
+ #courses .fd-table tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:var(--s2) var(--s3);padding:var(--s4);margin-bottom:var(--s3);background:var(--sky);border-radius:var(--r)}
+ #courses .fd-table td{display:block;padding:0;border:0;border-radius:0!important}
+ #courses .fd-table tbody tr:hover td{background:none}
+ #courses .fd-table td:first-child{grid-column:1/-1}
+ #courses .fd-table td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}
+ #courses .fd-actc{width:auto;align-self:end;text-align:right}
+ #courses .fd-act{padding:0;min-height:44px}
+}
+
+@media (prefers-reduced-motion:reduce){#courses *{animation:none!important;transition:none!important}#courses .fd-card:hover{transform:none}#courses .fd-card:hover .fd-pics img{transform:none!important}}
+
+/* course names link to their course pages (added for the multi-page site) */
+#courses .fd-link{color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size var(--d3) var(--ease)}
+#courses .fd-link:hover,#courses .fd-link:focus-visible{background-size:100% 1px}
+#courses .fd-morewrap{margin-top:var(--s4);text-align:center}
+
+/* ---- mobile/11-finder.css ---- */
+/* Phone and tablet rules for 11-finder.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
 @media (max-width:860px){
  #courses .fd-app{grid-template-columns:1fr}
  #courses .fd-side{border-right:0;border-bottom:1px solid var(--sky-2);padding:var(--s4)}
@@ -687,29 +754,11 @@ footer .cols>div{min-width:0}
  #courses .fd-folders{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:var(--s4) 8px var(--s3);margin:0 -8px;scroll-padding-left:8px}
  #courses .fd-card{flex:0 0 min(240px,72%);scroll-snap-align:start}
 }
-/* course table becomes cards below 1000px, so dates and fees never wrap */
-@media (max-width:1000px){
- #courses .fd-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
- #courses .fd-table,#courses .fd-table tbody{display:block}
- #courses .fd-table tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:var(--s2) var(--s3);padding:var(--s4);margin-bottom:var(--s3);background:var(--sky);border-radius:var(--r)}
- #courses .fd-table td{display:block;padding:0;border:0;border-radius:0!important}
- #courses .fd-table tbody tr:hover td{background:none}
- #courses .fd-table td:first-child{grid-column:1/-1}
- #courses .fd-table td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;color:var(--mute)}
- #courses .fd-actc{width:auto;align-self:end;text-align:right}
- #courses .fd-act{padding:0;min-height:44px}
-}
 @media (max-width:600px){
  #courses .fd-main{padding:var(--s4)}
  #courses .fd-table tr{grid-template-columns:1fr 1fr}
  #courses .fd-actc{grid-column:1/-1;text-align:left}
 }
-@media (prefers-reduced-motion:reduce){#courses *{animation:none!important;transition:none!important}#courses .fd-card:hover{transform:none}#courses .fd-card:hover .fd-pics img{transform:none!important}}
-
-/* course names link to their course pages (added for the multi-page site) */
-#courses .fd-link{color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-repeat:no-repeat;background-position:0 100%;transition:background-size var(--d3) var(--ease)}
-#courses .fd-link:hover,#courses .fd-link:focus-visible{background-size:100% 1px}
-#courses .fd-morewrap{margin-top:var(--s4);text-align:center}
 
 /* ---- 12-visits.css ---- */
 /* BTC homepage: study visits: delegation pass.
@@ -781,6 +830,18 @@ footer .cols>div{min-width:0}
 #visits .sv-acts small{color:#C9D2EC;font-size:14px}
 
 @media (max-width:1100px){#visits .sv-grid{gap:var(--s6)}}
+
+@media (prefers-reduced-motion:reduce){
+  #visits .sv-img,#visits .sv-float,#visits .sv-plane,#visits .sv-perf::after{animation:none!important}
+  #visits .sv-pass,#visits .sv-go,#visits .sv-list li{transition:none}
+}
+
+/* v11: link to the study visits page */
+#visits .sv-learn{color:#fff;font-weight:600}
+
+/* ---- mobile/12-visits.css ---- */
+/* Phone and tablet rules for 12-visits.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
 @media (max-width:860px){
   #visits .sv-grid{grid-template-columns:1fr;gap:var(--s6)}
   #visits .sv-photo{aspect-ratio:4/3}
@@ -796,13 +857,6 @@ footer .cols>div{min-width:0}
   #visits .sv-title{font-size:42px;margin-top:var(--s3)}
   #visits .sv-list li{padding:var(--s4)}
 }
-@media (prefers-reduced-motion:reduce){
-  #visits .sv-img,#visits .sv-float,#visits .sv-plane,#visits .sv-perf::after{animation:none!important}
-  #visits .sv-pass,#visits .sv-go,#visits .sv-list li{transition:none}
-}
-
-/* v11: link to the study visits page */
-#visits .sv-learn{color:#fff;font-weight:600}
 
 /* ---- 13-week.css ---- */
 /* BTC homepage: five steps (week) accordion.
@@ -867,6 +921,20 @@ footer .cols>div{min-width:0}
 #week .wk-chip{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px 0 12px;border-radius:999px;color:#fff;font:600 14px var(--text);background:rgba(20,22,74,.42);border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 24px -12px rgba(20,22,74,.6);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
 #week .wk-chip i{width:8px;height:8px;border-radius:50%;background:var(--gold-ink)}
 
+@media (prefers-reduced-motion:reduce){
+  #week .wk-st,#week .wk-fill,#week .wk-gold,#week .wk-body,#week .wk-ph img,#week .wk-masc{transition:none!important}
+  #week .wk-st.open .wk-ph img{transform:none}
+}
+
+/* v11: the mascot tells each step: the text sits in a speech bubble pointing down at the mascot */
+#week .wk-body p.wk-say{position:relative;margin:var(--s4) 0 0;padding:var(--s4) var(--s5);max-width:38ch;border-radius:20px;background:#fff;color:var(--ink);font-size:var(--fs-body);line-height:1.5;box-shadow:0 16px 30px -20px rgba(20,22,74,.6)}
+#week .wk-body p.wk-say::after{content:"";position:absolute;left:38px;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#fff}
+#week .wk-txt .wk-masc{height:170px!important;margin:var(--s4) 0 10px 4px}
+
+
+/* ---- mobile/13-week.css ---- */
+/* Phone and tablet rules for 13-week.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
 @media (max-width:860px){
   #week .wk-acc{flex-direction:column;height:auto;padding-bottom:0}
   #week .wk-st{flex:0 0 auto;height:auto;transition:none}
@@ -887,15 +955,6 @@ footer .cols>div{min-width:0}
   #week .wk-masc{height:120px!important;margin:var(--s3) 0 0}
 }
 @media (max-width:600px){#week .wk-dots em{display:none}#week .wk-track{height:24px}}
-@media (prefers-reduced-motion:reduce){
-  #week .wk-st,#week .wk-fill,#week .wk-gold,#week .wk-body,#week .wk-ph img,#week .wk-masc{transition:none!important}
-  #week .wk-st.open .wk-ph img{transform:none}
-}
-
-/* v11: the mascot tells each step: the text sits in a speech bubble pointing down at the mascot */
-#week .wk-body p.wk-say{position:relative;margin:var(--s4) 0 0;padding:var(--s4) var(--s5);max-width:38ch;border-radius:20px;background:#fff;color:var(--ink);font-size:var(--fs-body);line-height:1.5;box-shadow:0 16px 30px -20px rgba(20,22,74,.6)}
-#week .wk-body p.wk-say::after{content:"";position:absolute;left:38px;bottom:-12px;border:12px solid transparent;border-bottom:0;border-top-color:#fff}
-#week .wk-txt .wk-masc{height:170px!important;margin:var(--s4) 0 10px 4px}
 @media (max-width:860px){#week .wk-body p.wk-say{max-width:none}#week .wk-txt .wk-masc{height:110px!important;margin:var(--s3) 0 0 4px}}
 
 /* ---- 14-motion.css ---- */
@@ -979,6 +1038,13 @@ footer .cols>div{min-width:0}
 }
 
 /* phone */
+
+/* v13: phone menu marks the page you are on */
+.browse .quick a[aria-current]{background:var(--navy);color:#fff}
+
+/* ---- mobile/15-responsive.css ---- */
+/* Phone and tablet rules for 15-responsive.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
 @media (max-width:860px){
   .bar{padding:8px var(--m)}
   .bar .logo{height:36px}
@@ -1025,18 +1091,15 @@ footer .cols>div{min-width:0}
 
 }
 
-/* v13: phone menu marks the page you are on */
-.browse .quick a[aria-current]{background:var(--navy);color:#fff}
-
 /* ---- 16-faq.css ---- */
 /* BTC homepage: FAQ chat with the two characters.
    Loaded in numbered order; later files may override earlier ones. */
 /* faq (agent) */
 /* FAQ: a customer and the BTC mascot face each other across the chat */
 #faq.fq{padding:var(--sec) var(--m)}
-#faq .fq-head{max-width:1280px;margin:0 auto var(--s6);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s6);flex-wrap:wrap}
+#faq .fq-head{max-width:1600px;margin:0 auto var(--s6);display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s6);flex-wrap:wrap}
 #faq .fq-intro{margin:0;color:var(--mute);font-size:var(--fs-lead);max-width:40ch}
-#faq .fq-stage{position:relative;isolation:isolate;max-width:1280px;margin:0 auto;display:grid;grid-template-columns:minmax(140px,210px) minmax(0,1fr) minmax(140px,210px);grid-template-areas:"g c h";column-gap:var(--s5);background:var(--sky);border-radius:var(--r-xl);padding:var(--s6) var(--s5) 0;box-shadow:inset 0 0 0 1px var(--sky-2);overflow:clip}
+#faq .fq-stage{position:relative;isolation:isolate;max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(140px,210px) minmax(0,1fr) minmax(140px,210px);grid-template-areas:"g c h";column-gap:var(--s5);background:var(--sky);border-radius:var(--r-xl);padding:var(--s6) var(--s5) 0;box-shadow:inset 0 0 0 1px var(--sky-2);overflow:clip}
 #faq .fq-stage::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to top,var(--sky-2),transparent)}
 #faq .fq-char{margin:0;position:sticky;bottom:0;align-self:end;display:flex;flex-direction:column;align-items:center;transform-origin:50% 100%}
 #faq .fq-guest{grid-area:g}#faq .fq-host{grid-area:h}
@@ -1075,14 +1138,7 @@ footer .cols>div{min-width:0}
 @keyframes fqdot{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
 @keyframes fqbreathe{0%,100%{transform:none}50%{transform:scale(1.015,.99)}}
 @keyframes fqtalk{0%,100%{transform:none}50%{transform:translateY(-6px) rotate(-1deg)}}
-@media (max-width:860px){
-  #faq .fq-stage{grid-template-columns:1fr 1fr;grid-template-areas:"g h" "c c";padding:var(--s4) var(--s3) 0;column-gap:var(--s3)}
-  #faq .fq-char{position:static}
-  #faq .fq-char img{height:150px!important}
-  #faq .fq-char figcaption{margin-bottom:var(--s3)}
-  #faq .fq-stage::after{top:0;bottom:auto;height:200px;background:linear-gradient(to bottom,var(--sky-2),transparent)}
-  #faq .fq-q,#faq .fq-region{max-width:100%}
-}
+
 @media (prefers-reduced-motion:reduce){
   #faq *{animation:none!important;transition:none!important}
   #faq .fq-region{transform:none}
@@ -1093,6 +1149,18 @@ footer .cols>div{min-width:0}
 #faq .fq-chip-main{background:var(--navy);color:#fff;box-shadow:none}
 #faq .fq-chip-main:hover{background:var(--deep)}
 #faq .fq-head .head-side{max-width:46ch}
+
+/* ---- mobile/16-faq.css ---- */
+/* Phone and tablet rules for 16-faq.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  #faq .fq-stage{grid-template-columns:1fr 1fr;grid-template-areas:"g h" "c c";padding:var(--s4) var(--s3) 0;column-gap:var(--s3)}
+  #faq .fq-char{position:static}
+  #faq .fq-char img{height:150px!important}
+  #faq .fq-char figcaption{margin-bottom:var(--s3)}
+  #faq .fq-stage::after{top:0;bottom:auto;height:200px;background:linear-gradient(to bottom,var(--sky-2),transparent)}
+  #faq .fq-q,#faq .fq-region{max-width:100%}
+}
 
 /* ---- 17-header.css ---- */
 /* BTC homepage: header (current look) and mega menu content.
@@ -1167,9 +1235,14 @@ footer .cols>div{min-width:0}
 @media (max-width:1520px){.bar .tel span{display:none}} /* number shows as an icon until there is room */
 @media (max-width:1240px){.mainnav svg{display:none}.mainnav>a,.mainnav>button{padding:0 9px}}
 @media (max-width:1100px){.mainnav,.bar-sep,.mega{display:none!important}.bar .tel span{display:inline}}
-@media (max-width:860px){.topcard{border-radius:0 0 16px 16px}.bar{padding:8px 12px}.bar .logo{height:34px}.bar .tel{display:none}.navpeek{top:10px;left:10px}}
+
 @media (prefers-reduced-motion:reduce){.cats,.cats>ul{transition:none}}
 .cats>ul[hidden]{display:none}
+
+/* ---- mobile/17-header.css ---- */
+/* Phone and tablet rules for 17-header.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){.topcard{border-radius:0 0 16px 16px}.bar{padding:8px 12px}.bar .logo{height:34px}.bar .tel{display:none}.navpeek{top:10px;left:10px}}
 
 /* ---- 18-blends-and-pattern.css ---- */
 /* BTC homepage: section blends and the page-wide Thai pattern.
@@ -1203,7 +1276,6 @@ main>section:not(.pg-hero),footer{background-image:linear-gradient(to bottom,var
 #courses .fd-folders:has(.fd-card[aria-pressed=true]) .fd-card:not([aria-pressed=true]){opacity:.78;filter:saturate(.85);transform:scale(.97)} /* readable while stepped back */
 #courses .fd-folders:has(.fd-card[aria-pressed=true]) .fd-card:not([aria-pressed=true]):hover{opacity:.9;filter:none;transform:scale(.99) translateY(-3px)}
 
-
 /* ===== v6: study visits, more photo, smaller pass in the corner ===== */
 #visits .sv-grid{grid-template-columns:6fr 5fr;align-items:start}
 #visits .sv-photo{aspect-ratio:4/3}
@@ -1213,7 +1285,15 @@ main>section:not(.pg-hero),footer{background-image:linear-gradient(to bottom,var
 #visits .sv-title{font-size:clamp(30px,2.8vw,42px)!important}
 #visits .sv-stage{margin-bottom:48px}
 @media (max-width:1100px){#visits .sv-float{right:12px;bottom:-40px}}
+
+
+/* ---- mobile/19-section-tweaks.css ---- */
+/* Phone and tablet rules for 19-section-tweaks.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
 @media (max-width:860px){#visits .sv-float{position:relative;right:auto;left:auto;bottom:auto;margin:-56px auto 0;max-width:340px}#visits .sv-stage{margin-bottom:0}}
+/* v16: 19-section-tweaks.css sets two columns for study visits and wins over mobile/12-visits.css, so on phones
+   the visit list slid off the right edge. One column here: the list sits under the delegation pass. */
+@media (max-width:860px){#visits .sv-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ---- 20-partners.css ---- */
 /* BTC site: global partners (homepage section #partners). Logo cards on the sky band. */
@@ -1226,7 +1306,7 @@ main>section:not(.pg-hero),footer{background-image:linear-gradient(to bottom,var
 .pt-grid b{font:700 16px/1.25 var(--display);color:var(--navy)}
 .pt-grid span{font-size:14px;font-weight:600;color:var(--mute)}
 @media (max-width:1100px){.pt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:600px){.pt-grid{grid-template-columns:1fr 1fr;gap:var(--s3)}.pt-grid li{padding:var(--s3) var(--s3) var(--s4)}.pt-grid b{font-size:15px}}
+
 @media (prefers-reduced-motion:reduce){.pt-grid li{transition:none}}
 
 /* v12: each partner card is a button that opens a pop-up */
@@ -1235,6 +1315,11 @@ main>section:not(.pg-hero),footer{background-image:linear-gradient(to bottom,var
 .pt-card em{margin-top:var(--s2);font-style:normal;font-size:14px;font-weight:700;color:var(--red-ui)}
 .pt-card:hover em,.pt-card:focus-visible em{text-decoration:underline;text-underline-offset:4px}
 .pt-card:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;border-radius:var(--r-xl)}
+
+/* ---- mobile/20-partners.css ---- */
+/* Phone and tablet rules for 20-partners.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:600px){.pt-grid{grid-template-columns:1fr 1fr;gap:var(--s3)}.pt-grid b{font-size:15px}}
 
 /* ---- 21-reviews.css ---- */
 /* BTC site: testimonials (homepage section #reviews, HTML made by tools/gen/home.py from content/reviews.json). */
@@ -1259,7 +1344,7 @@ main>section:not(.pg-hero),footer{background-image:linear-gradient(to bottom,var
 .rv-clients{margin-top:var(--s7);display:flex;flex-direction:column;align-items:flex-start;gap:var(--s4)}
 .rv-clients p{margin:0;font-weight:600;color:#DDE3F3}
 @media (max-width:1100px){.rv-list{grid-template-columns:repeat(2,minmax(0,1fr))}.rv-score{min-height:240px}}
-@media (max-width:600px){.rv-list{grid-template-columns:1fr}.rv-score{min-height:0;padding:var(--s5)}.rv-masc{height:110px!important}}
+
 /* v13: client logos drift in two rows (opposite directions), pause on hover or keyboard focus,
    fade out at the edges, and sit still as a wrapped grid when the visitor asks for reduced motion */
 .rv-clients{align-items:stretch}
@@ -1271,8 +1356,18 @@ main>section:not(.pg-hero),footer{background-image:linear-gradient(to bottom,var
 .rv-track li{flex:none;display:flex;align-items:center;justify-content:center;width:176px;height:104px;padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 10px 24px -18px rgba(0,0,0,.5)} /* taste-skill-ignore: tile depth on navy */
 .rv-track img{display:block;max-width:100%;max-height:100%;width:auto;height:auto!important;object-fit:contain;mix-blend-mode:multiply}
 @keyframes rvslide{to{transform:translateX(calc(-50% - var(--s3) / 2))}}
-@media (max-width:600px){.rv-track li{width:132px;height:80px;padding:8px 10px;border-radius:14px}}
+
 @media (prefers-reduced-motion:reduce){.rv-marquee{-webkit-mask:none;mask:none;margin-inline:0}.rv-row{overflow:visible}.rv-track{width:auto;flex-wrap:wrap;animation:none}.rv-track li[aria-hidden]{display:none}}
+
+/* v17: logos read better: wider tiles, less padding, each (trimmed) logo scaled to fill its tile */
+.rv-track li{width:220px;height:116px;padding:12px 16px}
+.rv-track img{width:100%;height:100%!important;max-width:none;max-height:none;object-fit:contain}
+
+/* ---- mobile/21-reviews.css ---- */
+/* Phone and tablet rules for 21-reviews.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:600px){.rv-list{grid-template-columns:1fr}.rv-score{min-height:0;padding:var(--s5)}.rv-masc{height:110px!important}}
+@media (max-width:600px){.rv-track li{width:168px;height:92px;padding:8px 10px;border-radius:14px}}
 
 /* ---- 22-rail.css ---- */
 /* BTC site: "you are here" panel on the right edge (built by js/rail.js). Wide screens only.
@@ -1301,15 +1396,44 @@ main>section:not(.pg-hero),footer{background-image:linear-gradient(to bottom,var
 .rail.show:hover,.rail.show:focus-within{opacity:1}
 
 /* ---- 23-consent.css ---- */
-/* BTC site: cookie choice banner (built by js/track.js). Bottom left, away from the chat button.
-   Closed means [hidden], so it is not read out or tabbed to. */
-.consent{position:fixed;left:16px;bottom:16px;z-index:60;max-width:330px;padding:var(--s4);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(40,43,120,.08),0 24px 48px -24px rgba(20,22,74,.55)} /* taste-skill-ignore: floating panel needs depth */
+/* BTC site: cookie choice banner (built by js/track.js). Closed means [hidden], so it is not read out or tabbed to.
+   v14 (30 Nov 2026, owner-approved change on desktop too): centered at the bottom, larger, Decline red and
+   Accept white, plus "Choose" for per-type switches. Footer "Cookie settings" opens it again. */
+.consent{position:fixed;left:50%;bottom:24px;z-index:60;width:min(600px,calc(100% - 32px));translate:-50% 0;padding:var(--s5) var(--s5) var(--s4);border-radius:22px;background:#fff;color:var(--ink);text-align:center;box-shadow:0 0 0 1px rgba(40,43,120,.08),0 30px 60px -24px rgba(20,22,74,.55);animation:rise var(--d4) var(--ease)} /* taste-skill-ignore: floating panel needs depth */
 .consent[hidden]{display:none}
-.consent p{margin:0;font-size:14px;line-height:1.5}
-.consent b{color:var(--navy)}
-.consent-acts{display:flex;gap:var(--s2);margin-top:var(--s3)}
-.consent .consent-no{background:#fff;color:var(--navy);box-shadow:0 0 0 1.5px var(--line)}
-@media (max-width:860px){.consent{left:10px;right:10px;bottom:84px;max-width:none}}
+.consent p{margin:0 auto;max-width:48ch;font-size:16px;line-height:1.55}
+.consent .consent-title{margin-bottom:6px;font:800 20px var(--display);color:var(--navy);letter-spacing:-.01em}
+.consent-acts{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--s2) var(--s3);margin-top:var(--s4)}
+.consent-acts .btn{min-width:150px;min-height:50px;justify-content:center;font-size:16px}
+.consent .consent-no{background:var(--red-ui);color:#fff;box-shadow:none}
+.consent .consent-no:hover{background:#B51717}
+.consent .consent-yes,.consent .consent-save{background:#fff;color:var(--navy);box-shadow:0 0 0 1.5px var(--navy)}
+.consent .consent-yes:hover,.consent .consent-save:hover{background:var(--sky)}
+.consent-more{flex-basis:100%;min-height:40px;border:0;background:none;color:var(--navy);font:700 15px var(--text);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.consent-more[hidden],.consent-save[hidden],.consent-opts[hidden]{display:none}
+.consent-opts{display:grid;gap:8px;margin-top:var(--s4);text-align:left}
+.consent-opt{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:12px 16px;border-radius:14px;background:var(--sky);cursor:pointer}
+.consent-opt span{display:grid;gap:2px}
+.consent-opt b{font-size:16px;color:var(--navy)}
+.consent-opt small{font-size:14px;line-height:1.4;color:var(--mute)}
+.consent-opt em{font-style:normal;font-size:14px;font-weight:600;color:var(--mute)}
+.consent-opt.off{cursor:default}
+.consent-opt input{position:absolute;opacity:0;width:1px;height:1px}
+.consent-opt i{position:relative;flex:none;width:48px;height:28px;border-radius:999px;background:#C3C8DC;transition:background var(--d2)}
+.consent-opt i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(20,22,74,.3);transition:transform var(--d3) var(--ease)}
+.consent-opt input:checked+i{background:var(--navy)}
+.consent-opt input:checked+i::after{transform:translateX(20px)}
+.consent-opt input:disabled+i{opacity:.55}
+.consent-opt input:focus-visible+i{outline:3px solid var(--gold);outline-offset:2px}
+.consent-acts button:focus-visible,.consent-more:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer .legal-links{display:flex;flex-wrap:wrap;gap:var(--s4)}
+footer .cookie-link{border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.consent,.consent-opt i,.consent-opt i::after{animation:none;transition:none}}
+
+/* ---- mobile/23-consent.css ---- */
+/* Phone and tablet rules for 23-consent.css. Tablet = max-width 860px, phone = max-width 600px. */
+@media (max-width:860px){.consent{max-height:calc(100svh - 120px);overflow:auto}}
+@media (max-width:600px){.consent{padding:var(--s4) var(--s4) var(--s3)}.consent p{font-size:15px}.consent-acts .btn{flex:1;min-width:0}.consent-acts .consent-save{flex-basis:100%;order:-1}}
 
 /* ---- 24-popup.css ---- */
 /* BTC site: pop-ups (js/popup.js). Native <dialog>: focus is kept inside, Escape closes it. */
@@ -1333,6 +1457,12 @@ dialog.pop[open]{animation:popin var(--d3) var(--ease)}
 .pop-links a:hover{background:var(--navy);color:#fff}
 @media (prefers-reduced-motion:reduce){dialog.pop[open]{animation:none}}
 
+/* v15: email chooser (js/mailpick.js) */
+.mailpick{width:min(460px,calc(100vw - 32px))}
+.mailpick .mp-to{font-size:16px;color:var(--mute);overflow-wrap:anywhere}
+.mailpick .mp-to b{color:var(--navy)}
+.mailpick .mp-done{min-height:1.4em;font-size:15px;font-weight:600;color:#1E7A4A}
+
 /* ---- 25-photo-tags.css ---- */
 /* BTC site: photo credit and date labels on images (About, Gallery, homepage cards).
    .ph-fig is the positioned wrapper; .ph-tag is a caption with a date; .ph-date is a date chip alone. */
@@ -1342,3 +1472,248 @@ dialog.pop[open]{animation:popin var(--d3) var(--ease)}
 .ph-tag span{font:600 13px/1.3 var(--text);color:var(--gold-ink)}
 .ph-date{position:absolute;top:10px;left:10px;z-index:1;padding:4px 10px;border-radius:999px;background:rgba(20,22,74,.7);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;font:700 13px/1.3 var(--text);box-shadow:0 6px 16px -6px rgba(0,0,0,.6);pointer-events:none}
 .ph-date:empty{display:none}
+
+/* ---- 26-wide-frame.css ---- */
+/* v15 (30 Nov 2026): one content frame for the whole site on big monitors.
+   Inner pages cap their content at 1600px; on screens wider than about 1700px the header, homepage sections,
+   shared sections and footer now use the same cap, so every title and the logo start on one line.
+   Below 1700px nothing here applies (everything already starts at the page margin, --m). */
+@media (min-width:1700px){
+  .bar,.cats>ul,
+  main>section:not(.pg-hero),body>header.hero,
+  .pt,.rv,#enquire,footer{
+    padding-left:max(var(--m),calc((100% - 1600px) / 2))!important;   /* !important: homepage sections set padding by #id */
+    padding-right:max(var(--m),calc((100% - 1600px) / 2))!important;
+  }
+  main>section.fq2-all{padding-left:0!important;padding-right:0!important}  /* its groups carry the frame themselves */
+  #gallery .head,#gallery .gl-all{padding-left:0;padding-right:0}
+  #gallery .gl-grid{margin-left:0;margin-right:0}  /* the section now holds the frame; these had their own page margin */
+  .mega{left:max(var(--m),calc((100% - 1600px) / 2));right:max(var(--m),calc((100% - 1600px) / 2))}
+}
+
+/* ---- 27-mascot-facing.css ---- */
+/* v16 (30 Nov 2026): every mascot image faces left. A mascot standing on the LEFT of its text is mirrored so it
+   turns toward the text (owner's request). Uses the `scale` property, so it never fights the `transform`
+   entrance animations on these images. Mascots on the right (FAQ chat, reviews) keep facing left, toward the content.
+   Page-header mascots are mirrored in pages/inner.css. */
+#week .wk-masc,
+#enquire .eq-masc img,
+.cb-head img{scale:-1 1}
+
+/* ---- mobile/30-motion.css ---- */
+/* v14 phone/tablet motion (30 Nov 2026). Desktop never reads this file's rules.
+   Problem: the scroll-linked fades (secfade, headin, namein) are tied to scroll position. On phones a section's
+   content is one tall block, so it stayed faint until it was far up the screen, and on iPhone Safari it faded
+   again when scrolling back up (the "glitch" and the empty-looking cards and gaps).
+   Fix: on phones, tablets and any touch screen those fades become their finished state (fully visible).
+   Content still eases in once, the first time it appears, through data-rise (js/entrances.js), which never reverses. */
+@media (max-width:860px), (hover:none) and (pointer:coarse){
+  @keyframes secfade{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+  @keyframes headin{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+  @keyframes namein{from{opacity:1;transform:none}to{opacity:1;transform:none}}
+  /* one short, gentle rise instead of the long desktop one */
+  .js [data-rise].in>*{animation-duration:420ms}
+}
+
+/* ---- mobile/31-spacing.css ---- */
+/* v14 phone/tablet spacing (30 Nov 2026): less empty space between sections and in the hero. */
+@media (max-width:860px){
+  :root{--sec:60px;--sec-sm:52px}
+  .watwrap{height:104px;margin:-12px 0 -28px}  /* Wat line art under the hero search: was a 100px+ blank band */
+}
+@media (max-width:600px){
+  :root{--sec:52px;--sec-sm:44px}
+}
+/* v17: owner wants the Wat Arun line art under the hero search much bigger on phones and tablets.
+   It tucks behind the top of the photo card, so it adds little height. */
+@media (max-width:860px){
+  .watwrap{height:clamp(170px,46vw,280px);margin:-28px 0 -12px;z-index:0}
+  .hero>.frame{position:relative;z-index:1}
+}
+@media (max-width:860px){.wat-line{opacity:.55}}
+/* v18 phone/tablet home hero: Wat Arun centered and fully visible between the search and the photo (it was
+   right-aligned and partly behind the photo card), with a small location pill under it so the band reads as
+   part of the hero, not as empty space. The pill is decoration (the wrapper is aria-hidden). */
+@media (max-width:860px){
+  .watwrap{height:auto;aspect-ratio:1024/434;width:min(100%,560px);margin:-8px auto 8px;padding-bottom:44px;box-sizing:content-box}
+  .wat-line,.wat-sheen{inset:0 0 44px 0;-webkit-mask-position:center bottom;mask-position:center bottom}
+  .watwrap::before{content:"";position:absolute;left:8%;right:8%;bottom:44px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(201,150,46,.7),transparent)}
+  .watwrap::after{content:"Omni Tower, Sukhumvit Soi 4 · 550 m from BTS Nana";position:absolute;left:50%;bottom:6px;translate:-50% 0;white-space:nowrap;padding:6px 14px;border-radius:999px;background:#fff;color:var(--navy);font:600 13px/1.3 var(--text);box-shadow:0 0 0 1px rgba(40,43,120,.08),0 8px 18px -12px rgba(20,22,74,.45)}
+}
+@media (max-width:360px){.watwrap::after{font-size:12px;padding:6px 10px}}
+/* v18b: the drawing's ground line runs the full width but the temple is only its right ~55%: show the temple part, centered */
+@media (max-width:860px){
+  .watwrap{width:min(76%,400px);aspect-ratio:600/434}
+  .wat-line,.wat-sheen{-webkit-mask-size:auto 100%;mask-size:auto 100%;-webkit-mask-position:right bottom;mask-position:right bottom}
+  .watwrap::before{left:-14%;right:-14%}
+}
+
+/* ---- mobile/32-tabbar.css ---- */
+/* v14 phone/tablet bottom tab bar (30 Nov 2026), markup in partials/tabbar.html, behavior in js/tabbar.js.
+   Five tabs: Home, Courses, Events, Chat, Menu. The navy dot sits in a curved notch and slides to the active tab.
+   The notch is a fixed 84px SVG; its flat sides are pseudo-elements, and the whole strip moves by transform only.
+   Replaces the old two-button bar ("Chat with us" / "Enquire"), which used 72px of screen. Desktop: hidden. */
+.tabbar,.tb-scrim{display:none}
+@media (max-width:860px){
+  .mbar{display:none!important}
+  body{padding-bottom:0}footer{padding-bottom:calc(var(--s6) + 76px + env(safe-area-inset-bottom))!important}  /* bar space inside the navy footer, not a white strip below it */
+  .tabbar{--x:50%;--bh:60px;--ease-tb:cubic-bezier(.32,.72,0,1);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:50;height:calc(var(--bh) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);isolation:isolate;will-change:transform;transform:translateZ(0)}
+  .tb-bg{position:absolute;inset:0;overflow:hidden;border-radius:20px 20px 0 0;filter:drop-shadow(0 -6px 16px rgba(20,22,74,.12))}
+  .tb-strip{position:absolute;top:0;bottom:0;left:0;width:84px;transform:translateX(calc(var(--x) - 42px));transition:transform 420ms var(--ease-tb)}
+  .tb-strip::before,.tb-strip::after{content:"";position:absolute;top:0;bottom:0;width:200vw;background:#fff}
+  .tb-strip::before{right:100%}.tb-strip::after{left:100%}
+  .tb-strip svg{display:block;width:84px;height:100%;fill:#fff}
+  .tb-dot{pointer-events:none;position:absolute;top:-24px;left:0;width:50px;height:50px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 3px rgba(201,150,46,.45),0 10px 20px -8px rgba(20,22,74,.6);transform:translateX(calc(var(--x) - 25px));transition:transform 420ms var(--ease-tb)} /* taste-skill-ignore: raised active tab */
+  .tb-item{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;height:var(--bh);padding:9px 2px 0;border:0;background:none;color:#5A5D8C;font:600 11px/1.2 var(--text);text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tb-item svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform 420ms var(--ease-tb),color 160ms}
+  .tb-item span{transition:color 160ms}
+  .tb-item.on{color:var(--navy)}
+  .tb-item.on svg{transform:translateY(-21px);color:#fff}
+  .tb-item.on span{font-weight:700}
+  .tb-item:focus-visible{outline:2px solid var(--gold);outline-offset:-4px;border-radius:14px}
+  .tabbar.still .tb-strip,.tabbar.still .tb-dot,.tabbar.still .tb-item svg{transition:none}
+  .tb-scrim{display:block;position:fixed;inset:0;z-index:48;background:rgba(20,22,74,.32);opacity:0;transition:opacity 240ms ease}
+  .tb-scrim.show{opacity:1}
+  .tb-scrim[hidden]{display:none}
+  /* the chat options and the cookie banner sit above the bar */
+  .cb{bottom:calc(84px + env(safe-area-inset-bottom))!important;z-index:49}  /* under the bar, so the raised Chat dot shows on top like More does */
+  .consent{bottom:calc(80px + env(safe-area-inset-bottom))!important;z-index:52}
+}
+/* tablet: a floating pill instead of an edge-to-edge bar */
+@media (min-width:601px) and (max-width:860px){
+  .tabbar{left:50%;right:auto;width:min(540px,calc(100% - 32px));bottom:calc(12px + env(safe-area-inset-bottom));height:var(--bh);padding-bottom:0;translate:-50% 0}
+  .tb-bg{border-radius:28px}
+  .tb-item{font-size:12px}
+  footer{padding-bottom:calc(var(--s6) + 92px + env(safe-area-inset-bottom))!important}
+  .cb{left:50%!important;right:auto!important;width:min(420px,calc(100% - 32px));translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){
+  .tb-strip,.tb-dot,.tb-item svg,.tb-scrim{transition:none}
+}
+/* v20: chat options stop clear of the raised Chat dot, with the same breathing room as the More sheet */
+@media (max-width:860px){.cb{bottom:calc(98px + env(safe-area-inset-bottom))!important}}
+@media (min-width:601px) and (max-width:860px){.cb{bottom:calc(110px + env(safe-area-inset-bottom))!important}}
+/* v21: chat options sit exactly like the More sheet: same width, same bottom, the raised Chat dot overlaps its edge */
+@media (max-width:860px){.cb{left:8px!important;right:8px!important;bottom:calc(72px + env(safe-area-inset-bottom))!important}}
+@media (min-width:601px) and (max-width:860px){.cb{left:50%!important;right:auto!important;width:min(540px,calc(100% - 32px));bottom:calc(84px + env(safe-area-inset-bottom))!important}}
+/* v22: room under the last chat option so the raised Chat dot never touches the Call card */
+@media (max-width:860px){#cb .cb-panel{padding-bottom:40px!important}  /* 33-menu-sheet.css sets panel padding later */}
+
+/* ---- mobile/33-menu-sheet.css ---- */
+/* v14 phone/tablet menu sheet (30 Nov 2026). The Menu tab opens #browseList as a sheet above the tab bar
+   (js/tabbar.js moves it to <body> on screens 860px and under). The course fields stay folded until
+   "Courses" is tapped (js/menu.js), with "View all courses" at the top of that fold.
+   The old "Menu and courses" row and the corner menu button are not needed with the tab bar. */
+@media (max-width:860px){
+  .browse,.navpeek{display:none!important}
+  .sheet{position:fixed;left:8px;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:49;max-height:min(74svh,640px);overflow:auto;overscroll-behavior:contain;padding:var(--s4) var(--s4) var(--s5);border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px rgba(40,43,120,.08),0 -10px 40px -16px rgba(20,22,74,.45);opacity:0;transform:translateY(18px) scale(.98);transform-origin:50% 100%;visibility:hidden;transition:opacity 220ms ease,transform 320ms cubic-bezier(.32,.72,0,1),visibility 0s 320ms} /* taste-skill-ignore: floating sheet needs depth */
+  .sheet.open{opacity:1;transform:none;visibility:visible;transition:opacity 220ms ease,transform 320ms cubic-bezier(.32,.72,0,1),visibility 0s}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin:0 0 var(--s3)}
+  .sheet-head b{font:800 22px var(--display);color:var(--navy);letter-spacing:-.01em}
+  .sheet-close{width:40px;height:40px;border:0;border-radius:50%;background:var(--sky);color:var(--navy);font:600 22px/1 var(--text);cursor:pointer}
+  .sheet .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0}
+  .sheet .quick a,.sheet .quick button{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 16px;border:0;border-radius:14px;background:var(--sky);color:var(--navy);font:600 16px var(--text);text-decoration:none;cursor:pointer;text-align:left}
+  .sheet .quick a[aria-current]{background:var(--navy);color:#fff}
+  .sheet .quick .q-courses{grid-column:1/-1}
+  .sheet .quick .q-courses::after{content:"+";font-size:20px;line-height:1;transition:transform 240ms ease}
+  .sheet .quick .q-courses[aria-expanded="true"]{background:var(--navy);color:#fff}
+  .sheet .quick .q-courses[aria-expanded="true"]::after{transform:rotate(45deg)}
+  .sheet .mfields{grid-column:1/-1;padding:var(--s2) 4px 0}
+  .sheet .mfields[hidden]{display:none}
+  .sheet .mfields-all{display:flex;align-items:center;justify-content:space-between;min-height:48px;margin-bottom:var(--s2);padding:0 16px;border-radius:14px;background:var(--red-ui);color:#fff;font-weight:700;text-decoration:none}
+  .sheet details{border-bottom:1px solid var(--sky-2)}
+  .sheet summary{min-height:48px;display:flex;align-items:center;font-weight:700;color:var(--navy);cursor:pointer}
+  .sheet details a{display:flex;align-items:center;min-height:44px;padding-left:12px;color:var(--ink);text-decoration:none}
+  .sheet .q-enquire{grid-column:1/-1;justify-content:center!important;background:var(--red-ui)!important;color:#fff!important;font-weight:700!important}
+}
+@media (min-width:601px) and (max-width:860px){
+  .sheet{left:50%;right:auto;width:min(540px,calc(100% - 32px));translate:-50% 0;bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+@media (max-width:860px) and (prefers-reduced-motion:reduce){.sheet,.sheet.open{transition:none}}
+
+/* v16 (30 Nov 2026): menu and chat share one sheet look on phones and tablets: solid white card, grab handle,
+   title row, and soft tiles with an icon chip. The current page is navy with a gold chip. */
+@media (max-width:860px){
+  .sheet,#cb .cb-panel{border-radius:26px;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px rgba(40,43,120,.06),0 -12px 44px -14px rgba(20,22,74,.5)} /* taste-skill-ignore: floating sheet needs depth */
+  .sheet{padding-top:22px}
+  .sheet::before,#cb .cb-panel::before{content:"";position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:#D9DEEC}
+  .sheet-head{align-items:flex-start;margin-bottom:var(--s4)}
+  .sheet-head small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--mute)}
+  .sheet .quick{gap:10px}
+  .sheet .quick a,.sheet .quick button{justify-content:flex-start;gap:12px;min-height:58px;padding:8px 14px 8px 8px;border-radius:16px;background:#F5F7FC;box-shadow:inset 0 0 0 1px rgba(40,43,120,.06);transition:background 160ms,transform 160ms}
+  .sheet .quick a:active,.sheet .quick button:active{transform:scale(.98)}
+  .q-ico{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(20,22,74,.12)}
+  .q-ico svg{width:20px;height:20px;display:block}
+  .sheet .quick a[aria-current]{background:var(--navy);color:#fff;box-shadow:none}
+  .sheet .quick a[aria-current] .q-ico{background:var(--gold);color:#fff;box-shadow:none}
+  .sheet .quick .q-courses::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translate(-2px,-2px);font-size:0}
+  .sheet .quick .q-courses[aria-expanded="true"]{background:var(--navy);color:#fff}
+  .sheet .quick .q-courses[aria-expanded="true"] .q-ico{background:var(--gold);color:#fff}
+  .sheet .quick .q-courses[aria-expanded="true"]::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  .sheet .mfields{padding:4px 2px 6px}
+  .sheet .mfields-all{border-radius:16px}
+  .sheet .quick .q-enquire{justify-content:space-between!important;min-height:56px;padding:0 20px!important;border-radius:16px;box-shadow:0 14px 26px -16px rgba(208,28,28,.8)!important;font-size:17px!important}
+  /* chat options: same card, tiles and handle */
+  #cb .cb-panel{position:relative;padding:24px 14px 14px}
+  #cb .cb-head{align-items:center;margin:0 0 14px 4px}
+  #cb .cb-head img{width:46px;margin:0}
+  #cb .cb-head b{font-size:20px}
+  #cb .cb-list{gap:10px}
+  #cb .cb-list a{min-height:60px;padding:8px 14px 8px 8px;border-radius:16px;background:#F5F7FC;box-shadow:inset 0 0 0 1px rgba(40,43,120,.06)}
+  #cb .cb-list a:hover{transform:none}
+  #cb .cb-list i{width:42px;height:42px;border-radius:12px}
+  #cb .cb-list a::after{content:"";margin-left:auto;flex:none;width:8px;height:8px;border-right:2px solid #9AA1C2;border-top:2px solid #9AA1C2;transform:rotate(45deg)}
+}
+@media (min-width:861px){.q-ico{display:none}}
+
+/* v17: course fields inside "More": soft cards with a count pill and chevron; no visible scrollbar */
+@media (max-width:860px){
+  .sheet{scrollbar-width:none}
+  .sheet::-webkit-scrollbar{display:none}
+  .sheet .mfields{margin-top:2px;padding:8px;border-radius:20px;background:#F5F7FC;box-shadow:inset 0 0 0 1px rgba(40,43,120,.06)}
+  .sheet .mfields-all{justify-content:space-between;min-height:52px;margin:0 0 8px;padding:0 8px 0 16px;background:var(--navy);color:#fff;font-size:16px}
+  .sheet .mfields-all span{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--gold);color:#fff}
+  .sheet details{margin:0 0 6px;border:0;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgba(20,22,74,.08)}
+  .sheet details:last-child{margin-bottom:0}
+  .sheet summary{gap:10px;min-height:52px;padding:0 14px;list-style:none}
+  .sheet summary::-webkit-details-marker{display:none}
+  .sheet summary .mf-n{flex:1;min-width:0;font-size:15px;line-height:1.25}
+  .sheet summary .mf-c{flex:none;min-width:34px;padding:3px 8px;border-radius:999px;background:var(--sky);color:var(--navy);font:700 12px/1.3 var(--text);font-style:normal;text-align:center}
+  .sheet summary::after{content:"";flex:none;width:8px;height:8px;margin-left:2px;border-right:2px solid #9AA1C2;border-bottom:2px solid #9AA1C2;transform:rotate(45deg) translate(-2px,-2px);transition:transform 200ms}
+  .sheet details[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+  .sheet details[open] summary .mf-c{background:var(--navy);color:#fff}
+  .sheet details[open]{box-shadow:0 0 0 1.5px rgba(40,43,120,.14),0 10px 20px -14px rgba(20,22,74,.4)}
+  .sheet details a{position:relative;min-height:42px;margin:0 8px;padding:0 8px 0 22px;border-radius:10px;font-size:15px;color:var(--ink)}
+  .sheet details a::before{content:"";position:absolute;left:9px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--gold)}
+  .sheet details a:last-child{margin-bottom:8px;color:var(--red-ui);font-weight:700}
+  .sheet details a:last-child::before{display:none}
+  .sheet details a:last-child b{font-weight:700}
+  .sheet details a:active{background:var(--sky)}
+}
+/* course links inside a field are plain list rows, not big tiles (they sit inside .quick, so reset the tile style) */
+@media (max-width:860px){
+  .sheet .quick details a{display:flex;align-items:center;justify-content:flex-start;min-height:42px;margin:0 8px;padding:6px 8px 6px 22px;border-radius:10px;background:none;box-shadow:none;font:500 15px/1.35 var(--text);color:var(--ink)}
+  .sheet .quick details a:last-child{margin-bottom:8px;color:var(--red-ui);font-weight:700}
+  .sheet .quick details a:active{background:var(--sky);transform:none}
+}
+@media (max-width:860px){.sheet .quick .mfields-all{background:var(--navy);color:#fff;box-shadow:none}}
+/* v18: the gold dot is part of the row (not floating), so it lines up with the first line of every course name */
+@media (max-width:860px){
+  .sheet .quick details a{align-items:flex-start;gap:10px;padding:10px 8px 10px 10px}
+  .sheet .quick details a::before{position:static;flex:none;width:6px;height:6px;margin:.55em 0 0;border-radius:50%;background:var(--gold)}
+  .sheet .quick details a:last-child{align-items:center}
+}
+
+/* v19: Home, Courses and Events live in the bar, so More leaves them out. The course fields are their own sheet
+   (#courseSheet), opened by the Courses tab. Rows inside it get the same list look as before. */
+@media (max-width:860px){
+  .sheet .q-dup{display:none!important}
+  .csheet .mfields{margin:0}
+  .csheet details a{display:flex;align-items:flex-start;gap:10px;min-height:42px;margin:0 8px;padding:10px 8px 10px 10px;border-radius:10px;background:none;font:500 15px/1.35 var(--text);color:var(--ink);text-decoration:none}
+  .csheet details a::before{position:static;flex:none;width:6px;height:6px;margin:.55em 0 0;border-radius:50%;background:var(--gold)}
+  .csheet details a:last-child{align-items:center;margin-bottom:8px;color:var(--red-ui);font-weight:700}
+  .csheet details a:last-child::before{display:none}
+  .csheet details a:active{background:var(--sky)}
+  .csheet .mfields-all{display:flex;align-items:center;border-radius:16px;text-decoration:none}
+}
+@media (min-width:601px) and (max-width:860px){.csheet{left:50%;right:auto;width:min(540px,calc(100% - 32px));translate:-50% 0}}

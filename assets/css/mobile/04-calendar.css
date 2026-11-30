@@ -1,0 +1,12 @@
+/* Phone and tablet rules for 04-calendar.css (moved out of it on 30 Nov 2026).
+   Tablet = max-width 860px, phone = max-width 600px. Desktop never reads these rules. */
+@media (max-width:860px){
+  .cal-tabs{display:flex;gap:6px;margin-top:var(--s6);padding:5px;border-radius:14px;background:#fff;box-shadow:0 0 0 1px rgba(40,43,120,.08)}
+  .cal-tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;color:var(--navy);font:600 15px var(--text);cursor:pointer;transition:background var(--d2),color var(--d2)}
+  .cal-tabs button[aria-pressed=true]{background:var(--navy);color:#fff}
+  .cal{margin-top:var(--s4)}
+  .cal .month{display:none}.cal .month.on{display:block}
+  .cal .month h3{display:none}
+  .cal .month .entry:nth-child(n+4){display:none}
+  .cal-all{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:var(--s3);font-weight:700;color:var(--navy);text-decoration:none}
+}

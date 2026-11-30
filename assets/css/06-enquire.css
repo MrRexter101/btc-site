@@ -93,13 +93,7 @@
 #enquire .eq-done p{margin:var(--s2) 0 0;color:#DDE3F3}
 
 @media (max-width:1100px){#enquire .eq-grid{grid-template-columns:1fr;gap:var(--s6)}}
-@media (max-width:600px){
-  #enquire .eq-card{padding:var(--s5) var(--s4);border-radius:var(--r-lg)}
-  #enquire .eq-p{grid-template-columns:1fr}
-  #enquire .eq-steps span{font-size:12px}
-  #enquire .eq-nav .btn,#enquire .eq-back{flex:1}
-  #enquire .eq-back[hidden]+.btn{flex:1}
-}
+
 @media (prefers-reduced-motion:reduce){
   #enquire .eq-p.in-r,#enquire .eq-p.in-l,#enquire .eq-sum b.pop{animation:none}
   #enquire .eq-fill{transition:none}
@@ -110,5 +104,4 @@
 #enquire .eq-masc img{flex:none;width:auto;height:150px!important;filter:drop-shadow(0 14px 16px rgba(0,0,0,.35))}
 #enquire .eq-masc span{position:relative;align-self:flex-start;margin-top:var(--s3);padding:var(--s3) var(--s4);border-radius:16px;background:#fff;color:var(--navy);font:700 16px/1.35 var(--display);max-width:22ch}
 #enquire .eq-masc span::before{content:"";position:absolute;left:-10px;top:18px;border:10px solid transparent;border-left:0;border-right-color:#fff}
-@media (max-width:600px){#enquire .eq-masc img{height:110px!important}#enquire .eq-masc span{font-size:15px}}
-@media (max-width:600px){#enquire .eq-ways a{font-size:17px}}
+
